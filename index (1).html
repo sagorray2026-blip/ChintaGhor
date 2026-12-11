@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="চিন্তাঘর — নীরব ভাবনা, জীবনদর্শন, গল্প এবং সমসাময়িক লেখার একটি শান্ত ঠিকানা।">
+  <title>ChintaGhor | চিন্তাঘর — ভাবনার মুক্তমঞ্চ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--primary:#0f172a;--accent:#0f766e;--accent-soft:#ccfbf1;--bg:#f8fafc;--card:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--danger:#dc2626;--shadow:0 12px 30px rgba(15,23,42,.07);--hero:linear-gradient(135deg,#0f766e,#0f172a)}
+    body.dark{--primary:#f1f5f9;--accent:#2dd4bf;--accent-soft:#134e4a;--bg:#0b1120;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--shadow:0 12px 30px rgba(0,0,0,.18);--hero:linear-gradient(135deg,#115e59,#020617)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri',system-ui,sans-serif;line-height:1.75}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border)}
+    .nav{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .logo{font-size:26px;font-weight:800;color:var(--primary);text-decoration:none}.logo span{color:var(--accent)}
+    .nav-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{display:flex;gap:14px;flex-wrap:wrap}nav button{border:0;background:none;color:var(--text);font-weight:600;padding:5px}nav button:hover{color:var(--accent)}
+    .pill,.secondary{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:22px;padding:7px 14px;font-weight:700}
+    .primary{border:0;background:var(--accent);color:white;border-radius:8px;padding:10px 18px;font-weight:700}
+    .danger{border:1px solid var(--danger);background:transparent;color:var(--danger);border-radius:7px;padding:5px 10px}
+    .hero{margin-top:20px;background:var(--hero);color:white;text-align:center;padding:58px 20px}
+    .hero h1{font-size:clamp(29px,5vw,40px);line-height:1.3;margin:0 0 10px}.hero p{font-size:18px;max-width:650px;margin:0 auto 22px;opacity:.93}
+    .search{max-width:520px;margin:auto}.search input{width:100%;border:0;border-radius:30px;padding:13px 20px;outline:none;color:#1e293b}
+    .container{max-width:1120px;margin:38px auto;padding:0 20px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+    .filters{display:flex;gap:9px;flex-wrap:wrap}.filter{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:22px;padding:7px 15px;font-weight:600}.filter.active,.filter:hover{background:var(--accent);color:white;border-color:var(--accent)}
+    .muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+    .card,.panel,.reader{background:var(--card);border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}
+    .card{display:flex;flex-direction:column;justify-content:space-between;min-height:220px}.card-body{padding:22px}.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;padding:3px 10px;border-radius:6px}
+    .card h2{font-size:21px;line-height:1.45;color:var(--primary);margin:12px 0 8px}.card p{margin:0;color:var(--muted)}
+    .card-foot{border-top:1px solid var(--border);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+    .link-btn{border:0;background:none;color:var(--accent);font-weight:700;padding:4px}.reader-wrap{max-width:850px;margin:28px auto;padding:0 20px}.reader{padding:clamp(20px,4vw,34px)}.reader h2{font-size:clamp(24px,4vw,32px);line-height:1.4;margin:14px 0 6px;color:var(--primary)}
+    .reader-content{white-space:pre-wrap;font-size:18px;line-height:1.95;margin:22px 0 30px;overflow-wrap:anywhere}
+    .comment-section{border-top:1px solid var(--border);padding-top:20px}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-weight:700;color:var(--primary)}
+    .field input,.field textarea,.field select{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:10px 12px;outline-color:var(--accent)}
+    .comment{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:10px 0}.comment strong{color:var(--primary)}
+    .panel-wrap{max-width:1120px;margin:22px auto;padding:0 20px}.panel{padding:22px;border:2px solid var(--accent)}.panel h2,.panel h3{margin-top:0}
+    .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .post-row,.comment-row{border:1px solid var(--border);border-radius:9px;padding:12px;margin:10px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+    .hidden{display:none!important}.notice{padding:10px 13px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin:12px 0}.error{color:var(--danger)}
+    footer{margin-top:60px;background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 18px}
+    @media(max-width:700px){.admin-grid{grid-template-columns:1fr}.nav{justify-content:center}.nav-right{justify-content:center}.card-foot{align-items:flex-start}.reader-content{font-size:17px}}
+  </style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#" id="homeLink">Chinta<span>Ghor</span></a>
+  <div class="nav-right">
+    <nav aria-label="প্রধান মেনু">
+      <button data-category="all">হোম</button><button data-category="জীবনবোধ">জীবনবোধ</button><button data-category="প্রবন্ধ">প্রবন্ধ</button><button data-category="গল্প">গল্প</button>
+    </nav>
+    <button class="pill" id="themeBtn" type="button">🌙 ডার্ক</button>
+    <button class="pill" id="adminBtn" type="button">🔐 অ্যাডমিন</button>
+  </div>
+</div></header>
+
+<section class="hero" id="hero">
+  <h1>চিন্তাঘর (ChintaGhor)</h1>
+  <p>নীরব ভাবনা, জীবনদর্শন, গল্প এবং সমসাময়িক লেখার একটি শান্ত ঠিকানা।</p>
+  <div class="search"><input id="searchInput" type="search" placeholder="লেখার শিরোনাম বা বিষয় খুঁজুন..." aria-label="লেখা খুঁজুন"></div>
+</section>
+
+<main class="container" id="homeView">
+  <div class="toolbar"><div class="filters" id="filters">
+    <button class="filter active" data-category="all">সব লেখা</button><button class="filter" data-category="জীবনবোধ">জীবনবোধ</button><button class="filter" data-category="প্রবন্ধ">প্রবন্ধ</button><button class="filter" data-category="গল্প">গল্প</button><button class="filter" data-category="প্রযুক্তি ও ভাবনা">প্রযুক্তি ও ভাবনা</button>
+  </div><span class="muted" id="postCount">লেখা লোড হচ্ছে…</span></div>
+  <div class="grid" id="postGrid"><p class="muted">Supabase থেকে লেখা আনা হচ্ছে…</p></div>
+</main>
+
+<section class="reader-wrap hidden" id="readerView">
+  <article class="reader">
+    <button class="secondary" id="backBtn" type="button">← সব লেখায় ফিরে যান</button>
+    <div style="margin-top:18px"><span class="tag" id="readerCategory"></span></div>
+    <h2 id="readerTitle"></h2><div class="muted" id="readerMeta"></div>
+    <div class="reader-content" id="readerContent"></div>
+    <section class="comment-section">
+      <h3>পাঠকের মতামত</h3>
+      <p class="muted">আপনার মন্তব্য জমা দিন। অ্যাডমিন অনুমোদন করার পর মন্তব্যটি প্রকাশিত হবে।</p>
+      <form id="commentForm">
+        <div class="field"><label for="commentName">আপনার নাম</label><input id="commentName" minlength="2" maxlength="80" required placeholder="আপনার নাম"></div>
+        <div class="field"><label for="commentText">মতামত</label><textarea id="commentText" minlength="2" maxlength="2000" rows="3" required placeholder="লেখাটি সম্পর্কে আপনার মতামত লিখুন…"></textarea></div>
+        <button class="primary" type="submit">মন্তব্য জমা দিন</button>
+      </form>
+      <p id="commentMessage" class="muted" role="status"></p><div id="commentsList"></div>
+    </section>
+  </article>
+</section>
+
+<section class="panel-wrap hidden" id="loginWrap">
+  <div class="panel" style="max-width:480px;margin:auto">
+    <h2>🔐 অ্যাডমিন লগ-ইন</h2>
+    <form id="loginForm">
+      <div class="field"><label for="loginEmail">অ্যাডমিন ইমেইল</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="আপনার অ্যাডমিন ইমেইল"></div>
+      <div class="field"><label for="loginPassword">পাসওয়ার্ড</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="পাসওয়ার্ড"></div>
+      <button class="primary" type="submit">লগ-ইন করুন</button>
+    </form>
+    <p id="loginMessage" class="error" role="status"></p>
+  </div>
+</section>
+
+<section class="panel-wrap hidden" id="adminWrap">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>✍️ অ্যাডমিন ড্যাশবোর্ড</h2><button class="secondary" id="logoutBtn" type="button">লগ-আউট</button></div>
+    <h3 id="editorHeading">নতুন লেখা প্রকাশ করুন</h3>
+    <form id="postForm">
+      <input id="editPostId" type="hidden">
+      <div class="admin-grid">
+        <div class="field"><label for="postTitle">লেখার শিরোনাম</label><input id="postTitle" maxlength="180" required placeholder="যেমন: নীরবতার সৌন্দর্য"></div>
+        <div class="field"><label for="postCategory">ক্যাটাগরি</label><select id="postCategory"><option>জীবনবোধ</option><option>প্রবন্ধ</option><option>গল্প</option><option>প্রযুক্তি ও ভাবনা</option><option>সাধারণ</option></select></div>
+      </div>
+      <div class="field"><label for="postExcerpt">সংক্ষিপ্ত পরিচিতি (ঐচ্ছিক)</label><textarea id="postExcerpt" rows="2" maxlength="400" placeholder="লেখার ছোট পরিচিতি"></textarea></div>
+      <div class="field"><label for="postContent">সম্পূর্ণ লেখা</label><textarea id="postContent" rows="8" required placeholder="এখানে আপনার লেখা লিখুন…"></textarea></div>
+      <div class="field"><label for="postStatus">প্রকাশের অবস্থা</label><select id="postStatus"><option value="published">প্রকাশিত</option><option value="draft">খসড়া</option></select></div>
+      <div class="actions"><button class="primary" type="submit" id="savePostBtn">লেখা সংরক্ষণ করুন</button><button class="secondary hidden" id="cancelEditBtn" type="button">সম্পাদনা বাতিল</button></div>
+    </form>
+    <p id="adminMessage" class="muted" role="status"></p>
+    <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
+    <h3>আপনার লেখাগুলো</h3><div id="adminPosts"></div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:24px 0">
+    <h3>মন্তব্য অনুমোদন</h3><div id="adminComments"></div>
+  </div>
+</section>
+
+<footer><p>© ২০২৬ ChintaGhor (চিন্তাঘর)। সর্বস্বত্ব সংরক্ষিত।</p><p style="font-size:13px;opacity:.8">ভাবনার মুক্তমঞ্চ</p></footer>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  // Supabase Project URL এবং Publishable Key
+  const SUPABASE_URL = 'https://buhimvfpqboaeqizlnbe.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_lcJGO59FWzQO18wxvOL38A_BtLcv32y';
+  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  const $ = (id) => document.getElementById(id);
+  let posts = [], currentCategory = 'all', currentPost = null, isAdmin = false, session = null;
+
+  function message(id, text, isError=false){ const el=$(id); el.textContent=text; el.classList.toggle('error',isError); }
+  function show(el, yes){ $(el).classList.toggle('hidden',!yes); }
+  function formatDate(value){ try{return new Intl.DateTimeFormat('bn-BD',{year:'numeric',month:'long',day:'numeric'}).format(new Date(value));}catch{return '';} }
+  function excerptFor(post){return post.excerpt || (post.content || '').slice(0,125) + ((post.content||'').length>125?'…':'');}
+  function make(tag, cls, txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+
+  async function loadPosts(){
+    const {data,error}=await supabase.from('posts').select('id,title,slug,excerpt,content,category,status,created_at').eq('status','published').order('created_at',{ascending:false});
+    if(error){$('postGrid').replaceChildren(make('p','error','লেখা লোড করা যায়নি। Supabase সংযোগ বা Database policy পরীক্ষা করুন।'));console.error(error);return;}
+    posts=data||[]; renderPosts();
+  }
+  function renderPosts(){
+    const q=$('searchInput').value.trim().toLocaleLowerCase();
+    const visible=posts.filter(p=>(currentCategory==='all'||p.category===currentCategory)&&(`${p.title} ${p.content} ${p.category}`).toLocaleLowerCase().includes(q));
+    $('postCount').textContent=`মোট লেখা: ${visible.length}টি`;
+    const grid=$('postGrid');grid.replaceChildren();
+    if(!visible.length){grid.append(make('p','muted','এখনো কোনো প্রকাশিত লেখা নেই। অ্যাডমিন লগ-ইন করে প্রথম লেখা প্রকাশ করতে পারবেন।'));return;}
+    visible.forEach(p=>{
+      const card=make('article','card'), body=make('div','card-body'), top=make('div','');
+      top.append(make('span','tag',p.category||'সাধারণ'));
+      body.append(top,make('h2','',p.title),make('p','',excerptFor(p)));
+      const foot=make('div','card-foot');foot.append(make('span','',formatDate(p.created_at)));
+      const open=make('button','link-btn','পুরোটা পড়ুন →');open.type='button';open.addEventListener('click',()=>openPost(p.id));foot.append(open);
+      card.append(body,foot);grid.append(card);
+    });
+  }
+  function setCategory(cat){
+    currentCategory=cat;
+    document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===cat));
+    renderPosts();closeReader();
+  }
+  async function openPost(id){
+    const p=posts.find(x=>x.id===id);if(!p)return;currentPost=p;
+    $('readerCategory').textContent=p.category||'সাধারণ';$('readerTitle').textContent=p.title;
+    $('readerMeta').textContent=`প্রকাশিত: ${formatDate(p.created_at)}`;$('readerContent').textContent=p.content;
+    show('homeView',false);show('hero',false);show('readerView',true);window.scrollTo({top:0,behavior:'smooth'});
+    $('commentForm').reset();message('commentMessage','');await loadComments(id);
+  }
+  function closeReader(){show('readerView',false);show('homeView',true);show('hero',true);currentPost=null;}
+  async function loadComments(postId){
+    const {data,error}=await supabase.from('comments').select('id,name,content,created_at').eq('post_id',postId).eq('status','approved').order('created_at',{ascending:true});
+    const list=$('commentsList');list.replaceChildren();
+    if(error){list.append(make('p','muted','মন্তব্য লোড করা যায়নি।'));console.error(error);return;}
+    if(!data?.length){list.append(make('p','muted','এখনো কোনো অনুমোদিত মন্তব্য নেই।'));return;}
+    data.forEach(c=>{const item=make('div','comment');item.append(make('strong','',c.name),make('p','',c.content),make('small','muted',formatDate(c.created_at)));list.append(item);});
+  }
+  $('commentForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(!currentPost)return;
+    const name=$('commentName').value.trim(),content=$('commentText').value.trim();
+    if(name.length<2||content.length<2){message('commentMessage','নাম ও মন্তব্য কমপক্ষে ২ অক্ষরের হতে হবে।',true);return;}
+    const btn=e.submitter;btn.disabled=true;
+    const {error}=await supabase.from('comments').insert({post_id:currentPost.id,name,content,status:'pending'});
+    btn.disabled=false;
+    if(error){message('commentMessage','মন্তব্য জমা হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।',true);console.error(error);return;}
+    $('commentForm').reset();message('commentMessage','ধন্যবাদ! আপনার মন্তব্যটি অ্যাডমিন অনুমোদনের অপেক্ষায় আছে।');
+  });
+
+  async function checkAdmin(){
+    const {data,error}=await supabase.rpc('is_admin');
+    isAdmin=!error&&data===true;
+    show('adminWrap',isAdmin);
+    if(isAdmin){show('loginWrap',false);await loadAdminData();}
+    return isAdmin;
+  }
+  async function loadAdminData(){
+    const {data:allPosts,error:pErr}=await supabase.from('posts').select('id,title,category,status,created_at').order('created_at',{ascending:false});
+    const holder=$('adminPosts');holder.replaceChildren();
+    if(pErr)holder.append(make('p','error','পোস্ট তালিকা আনা যায়নি।'));
+    (allPosts||[]).forEach(p=>{
+      const row=make('div','post-row'),info=make('div','');info.append(make('strong','',p.title),make('div','muted',`${p.category||'সাধারণ'} • ${p.status==='published'?'প্রকাশিত':'খসড়া'}`));
+      const controls=make('div','actions'),edit=make('button','secondary','সম্পাদনা'),del=make('button','danger','মুছুন');
+      edit.type=del.type='button';edit.addEventListener('click',()=>editPost(p.id));del.addEventListener('click',()=>deletePost(p.id));controls.append(edit,del);row.append(info,controls);holder.append(row);
+    });
+    const {data:comments,error:cErr}=await supabase.from('comments').select('id,post_id,name,content,created_at,status').order('created_at',{ascending:false}).limit(100);
+    const box=$('adminComments');box.replaceChildren();
+    if(cErr){box.append(make('p','error','মন্তব্য তালিকা আনা যায়নি।'));return;}
+    const pending=(comments||[]).filter(c=>c.status==='pending');
+    if(!pending.length)box.append(make('p','muted','অনুমোদনের অপেক্ষায় কোনো মন্তব্য নেই।'));
+    pending.forEach(c=>{
+      const row=make('div','comment-row'),info=make('div','');info.append(make('strong','',c.name),make('p','',c.content),make('small','muted',`পোস্ট: ${(allPosts||[]).find(p=>p.id===c.post_id)?.title||'অজানা'}`));
+      const controls=make('div','actions'),approve=make('button','primary','অনুমোদন'),reject=make('button','danger','বাতিল');approve.type=reject.type='button';
+      approve.addEventListener('click',()=>moderateComment(c.id,'approved'));reject.addEventListener('click',()=>moderateComment(c.id,'rejected'));controls.append(approve,reject);row.append(info,controls);box.append(row);
+    });
+  }
+  async function editPost(id){
+    const {data,error}=await supabase.from('posts').select('*').eq('id',id).single();if(error){message('adminMessage','লেখাটি আনা যায়নি।',true);return;}
+    $('editPostId').value=data.id;$('postTitle').value=data.title;$('postCategory').value=data.category||'সাধারণ';$('postExcerpt').value=data.excerpt||'';$('postContent').value=data.content;$('postStatus').value=data.status;
+    $('editorHeading').textContent='লেখা সম্পাদনা করুন';$('savePostBtn').textContent='পরিবর্তন সংরক্ষণ করুন';show('cancelEditBtn',true);$('postTitle').focus();
+  }
+  function resetEditor(){ $('postForm').reset();$('editPostId').value='';$('editorHeading').textContent='নতুন লেখা প্রকাশ করুন';$('savePostBtn').textContent='লেখা সংরক্ষণ করুন';show('cancelEditBtn',false); }
+  $('cancelEditBtn').addEventListener('click',resetEditor);
+  $('postForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(!isAdmin)return;
+    const id=$('editPostId').value;
+    const title=$('postTitle').value.trim(),content=$('postContent').value.trim(),category=$('postCategory').value;
+    const payload={title,content,category,excerpt:$('postExcerpt').value.trim(),status:$('postStatus').value,updated_at:new Date().toISOString()};
+    if(!title||!content)return;
+    const btn=$('savePostBtn');btn.disabled=true;
+    const result=id?await supabase.from('posts').update(payload).eq('id',id):await supabase.from('posts').insert(payload);
+    btn.disabled=false;
+    if(result.error){message('adminMessage','লেখা সংরক্ষণ করা যায়নি।',true);console.error(result.error);return;}
+    message('adminMessage',id?'লেখা আপডেট হয়েছে।':'নতুন লেখা সংরক্ষণ হয়েছে।');resetEditor();await loadAdminData();await loadPosts();
+  });
+  async function deletePost(id){
+    if(!confirm('এই লেখাটি এবং এর মন্তব্যগুলো মুছে ফেলতে চান?'))return;
+    const {error}=await supabase.from('posts').delete().eq('id',id);
+    if(error){message('adminMessage','লেখাটি মুছতে সমস্যা হয়েছে।',true);console.error(error);return;}
+    await loadAdminData();await loadPosts();if(currentPost?.id===id)closeReader();
+  }
+  async function moderateComment(id,status){
+    const {error}=await supabase.from('comments').update({status}).eq('id',id);
+    if(error){message('adminMessage','মন্তব্যের অবস্থা পরিবর্তন করা যায়নি।',true);console.error(error);return;}
+    await loadAdminData();if(currentPost)await loadComments(currentPost.id);
+  }
+
+  $('loginForm').addEventListener('submit',async e=>{
+    e.preventDefault();message('loginMessage','');
+    const {data,error}=await supabase.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+    if(error){message('loginMessage','লগ-ইন হয়নি। ইমেইল ও পাসওয়ার্ড পরীক্ষা করুন।',true);return;}
+    session=data.session;const ok=await checkAdmin();
+    if(!ok){await supabase.auth.signOut();message('loginMessage','এই অ্যাকাউন্টটি অ্যাডমিন হিসেবে অনুমোদিত নয়।',true);}
+  });
+  $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();isAdmin=false;session=null;show('adminWrap',false);show('loginWrap',false);$('adminBtn').textContent='🔐 অ্যাডমিন';});
+  $('adminBtn').addEventListener('click',async()=>{
+    if(isAdmin){show('adminWrap',!$('adminWrap').classList.contains('hidden'));return;}
+    show('loginWrap',!$('loginWrap').classList.contains('hidden'));show('adminWrap',false);
+  });
+  $('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀️ লাইট':'🌙 ডার্ক';});
+  $('searchInput').addEventListener('input',renderPosts);
+  document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>setCategory(b.dataset.category)));
+  $('homeLink').addEventListener('click',e=>{e.preventDefault();setCategory('all');$('searchInput').value='';});
+  $('backBtn').addEventListener('click',closeReader);
+
+  supabase.auth.onAuthStateChange((_event,newSession)=>{session=newSession;});
+  await loadPosts();
+  const {data:{session:existingSession}}=await supabase.auth.getSession();
+  session=existingSession;
+  if(session){const ok=await checkAdmin();if(ok)$('adminBtn').textContent='✍️ ড্যাশবোর্ড';}
+</script>
+</body>
+</html>
