@@ -260,7 +260,7 @@
   $('logoutBtn').addEventListener('click',async()=>{await supabase.auth.signOut();isAdmin=false;session=null;show('adminWrap',false);show('loginWrap',false);$('adminBtn').textContent='🔐 অ্যাডমিন';});
   $('adminBtn').addEventListener('click',async()=>{
     if(isAdmin){show('adminWrap',!$('adminWrap').classList.contains('hidden'));return;}
-    show('loginWrap',!$('loginWrap').classList.contains('hidden'));show('adminWrap',false);
+    show('loginWrap',$('loginWrap').classList.contains('hidden'));show('adminWrap',false);
   });
   $('themeBtn').addEventListener('click',()=>{document.body.classList.toggle('dark');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀️ লাইট':'🌙 ডার্ক';});
   $('searchInput').addEventListener('input',renderPosts);
