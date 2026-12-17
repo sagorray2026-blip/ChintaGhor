@@ -1,1262 +1,564 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChintaGhor | চিন্তাঘর - ভাবনার মুক্তমঞ্চ</title>
-    <style>
-        :root {
-            --primary: #0f172a;
-            --accent: #0f766e;
-            --accent-hover: #115e59;
-            --accent-soft: #ccfbf1;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --danger: #dc2626;
-            --hero-grad: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
-        }
-
-        body.dark {
-            --primary: #f1f5f9;
-            --accent: #2dd4bf;
-            --accent-hover: #14b8a6;
-            --accent-soft: #134e4a;
-            --bg: #0b1120;
-            --card-bg: #1e293b;
-            --text: #e2e8f0;
-            --muted: #94a3b8;
-            --border: #334155;
-            --hero-grad: linear-gradient(135deg, #115e59 0%, #020617 100%);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.75;
-        }
-
-        /* Header */
-        header {
-            background: var(--card-bg);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-container {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .brand-wrap {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-        }
-
-        .nav-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--accent);
-            display: none;
-        }
-
-        .logo {
-            font-size: 25px;
-            font-weight: 800;
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn-pill {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 7px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .btn-pill.admin-active {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-        }
-
-        /* Admin Login Box */
-        .login-box-wrap {
-            display: none;
-            max-width: 440px;
-            margin: 24px auto 0;
-            padding: 0 20px;
-        }
-
-        .login-card {
-            background: var(--card-bg);
-            border: 2px solid var(--accent);
-            border-radius: 14px;
-            padding: 24px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-        }
-
-        /* Admin Dashboard Panel */
-        .admin-panel {
-            display: none;
-            max-width: 1120px;
-            margin: 24px auto 0;
-            padding: 0 20px;
-        }
-
-        .admin-box {
-            background: var(--card-bg);
-            border: 2px solid var(--accent);
-            border-radius: 14px;
-            padding: 24px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-        }
-
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .admin-section-title {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--accent);
-            margin: 16px 0 10px;
-            padding-bottom: 6px;
-            border-bottom: 1px dashed var(--border);
-        }
-
-        .admin-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-
-        .admin-field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-bottom: 12px;
-        }
-
-        .admin-field label {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .admin-field input, .admin-field textarea {
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: var(--bg);
-            color: var(--text);
-            font-size: 15px;
-        }
-
-        .profile-preview-row {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 12px;
-        }
-
-        .profile-preview-img {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--accent);
-            background: var(--bg);
-        }
-
-        .admin-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 14px;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        .btn-secondary {
-            background: var(--bg);
-            color: var(--text);
-            border: 1px solid var(--border);
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        /* Hero */
-        .hero {
-            background: var(--hero-grad);
-            color: #ffffff;
-            text-align: center;
-            padding: 56px 20px;
-            margin-top: 16px;
-        }
-
-        .hero-author-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255, 255, 255, 0.14);
-            padding: 6px 16px;
-            border-radius: 30px;
-            margin-bottom: 16px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .hero-author-badge img {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid #ffffff;
-        }
-
-        .hero h1 {
-            font-size: 36px;
-            margin-bottom: 10px;
-            font-weight: 800;
-        }
-
-        .hero p {
-            font-size: 17px;
-            opacity: 0.92;
-            max-width: 620px;
-            margin: 0 auto 24px;
-        }
-
-        .search-box {
-            max-width: 500px;
-            margin: 0 auto;
-            display: flex;
-            background: #ffffff;
-            border-radius: 30px;
-            padding: 5px 16px;
-        }
-
-        .search-box input {
-            width: 100%;
-            border: none;
-            outline: none;
-            font-size: 16px;
-            padding: 8px;
-            color: #1e293b;
-            background: transparent;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1120px;
-            margin: 36px auto;
-            padding: 0 20px;
-        }
-
-        .toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 28px;
-        }
-
-        .filters {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 8px 18px;
-            border: 1px solid var(--border);
-            background: var(--card-bg);
-            color: var(--text);
-            border-radius: 22px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-        }
-
-        .post-count {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        /* Grid */
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-        }
-
-        .card-body {
-            padding: 24px;
-        }
-
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .tag {
-            display: inline-block;
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 700;
-            padding: 3px 11px;
-            border-radius: 6px;
-        }
-
-        .read-time {
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .card h2 {
-            font-size: 21px;
-            color: var(--primary);
-            margin-bottom: 10px;
-            line-height: 1.4;
-            cursor: pointer;
-        }
-
-        .card h2:hover {
-            color: var(--accent);
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: 15px;
-        }
-
-        .card-footer {
-            padding: 14px 24px;
-            border-top: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .card-author-mini {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .card-author-mini img {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .read-btn {
-            color: var(--accent);
-            font-weight: 700;
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        .delete-btn {
-            color: var(--danger);
-            font-weight: 700;
-            background: none;
-            border: 1px solid var(--danger);
-            padding: 2px 8px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-            margin-left: 8px;
-        }
-
-        /* Reader Section */
-        .reader-box {
-            display: none;
-            max-width: 820px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        .reader-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 32px;
-        }
-
-        .reader-card h2 {
-            font-size: 28px;
-            color: var(--primary);
-            margin: 12px 0 8px;
-        }
-
-        .reader-caption {
-            font-size: 16px;
-            color: var(--muted);
-            font-style: italic;
-            margin-bottom: 12px;
-        }
-
-        .reader-meta {
-            font-size: 14px;
-            color: var(--muted);
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .reader-body {
-            font-size: 18px;
-            white-space: pre-line;
-            margin-bottom: 28px;
-        }
-
-        /* Author Bio Card inside Reader */
-        .author-bio-box {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 22px;
-        }
-
-        .author-bio-box img {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--accent);
-            flex-shrink: 0;
-        }
-
-        /* Share Bar */
-        .share-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding: 14px 0;
-            margin-bottom: 20px;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .share-btn {
-            padding: 7px 14px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            color: var(--text);
-            text-decoration: none;
-        }
-
-        .share-btn:hover {
-            background: var(--accent);
-            color: #fff;
-            border-color: var(--accent);
-        }
-
-        .comment-section {
-            padding-top: 10px;
-        }
-
-        .comment-form {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin: 12px 0 18px;
-        }
-
-        .comment-form input, .comment-form textarea {
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: var(--bg);
-            color: var(--text);
-            font-size: 15px;
-        }
-
-        .comment-item {
-            background: var(--bg);
-            padding: 12px 15px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            border: 1px solid var(--border);
-        }
-
-        footer {
-            background: #0f172a;
-            color: #cbd5e1;
-            text-align: center;
-            padding: 32px 20px;
-            margin-top: 60px;
-        }
-
-        @media (max-width: 720px) {
-            .admin-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 28px; }
-            .reader-card { padding: 20px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChintaGhor | চিন্তাঘর - ভাবনার মুক্তমঞ্চ</title>
+<style>
+:root{--primary:#0f172a;--accent:#0f766e;--accent-soft:#ccfbf1;--bg:#f8fafc;--card-bg:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--danger:#dc2626;--hero-grad:linear-gradient(135deg,#0f766e 0%,#0f172a 100%)}
+body.dark{--primary:#f1f5f9;--accent:#2dd4bf;--accent-soft:#134e4a;--bg:#0b1120;--card-bg:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--hero-grad:linear-gradient(135deg,#115e59 0%,#020617 100%)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.75}
+header{background:var(--card-bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-container{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand-wrap{display:flex;align-items:center;gap:12px;cursor:pointer}
+.nav-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.logo{font-size:25px;font-weight:800;color:var(--primary)}
+.logo span{color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn-pill{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:7px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700}
+.btn-pill.admin-active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.login-box-wrap{display:none;max-width:420px;margin:24px auto 0;padding:0 20px}
+.login-card,.admin-box{background:var(--card-bg);border:2px solid var(--accent);border-radius:14px;padding:24px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+.admin-panel{display:none;max-width:1120px;margin:24px auto 0;padding:0 20px}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.admin-section-title{font-size:16px;font-weight:800;color:var(--accent);margin:16px 0 10px;padding-bottom:6px;border-bottom:1px dashed var(--border)}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.admin-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.admin-field label{font-size:14px;font-weight:700;color:var(--primary)}
+.admin-field input,.admin-field textarea{padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.profile-preview-row{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.profile-preview-img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.post-img-preview{max-width:240px;max-height:150px;border-radius:8px;margin-top:6px;display:none;object-fit:cover;border:1px solid var(--border)}
+.btn-primary{background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;font-size:15px}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed}
+.btn-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px}
+.hero{background:var(--hero-grad);color:#fff;text-align:center;padding:56px 20px;margin-top:16px}
+.hero-author-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);padding:6px 16px;border-radius:30px;margin-bottom:16px;font-size:14px;font-weight:600}
+.hero-author-badge img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid #fff}
+.hero h1{font-size:36px;margin-bottom:10px;font-weight:800}
+.hero p{font-size:17px;opacity:.92;max-width:620px;margin:0 auto 24px}
+.search-box{max-width:500px;margin:0 auto;display:flex;background:#fff;border-radius:30px;padding:5px 16px}
+.search-box input{width:100%;border:none;outline:none;font-size:16px;padding:8px;color:#1e293b;background:transparent}
+.container{max-width:1120px;margin:36px auto;padding:0 20px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:28px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.filter-btn{padding:8px 18px;border:1px solid var(--border);background:var(--card-bg);color:var(--text);border-radius:22px;cursor:pointer;font-size:15px;font-weight:600}
+.filter-btn.active,.filter-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.post-count{color:var(--muted);font-size:14px}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px}
+.card{background:var(--card-bg);border-radius:12px;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.card-cover{width:100%;height:200px;object-fit:cover;cursor:pointer;border-bottom:1px solid var(--border)}
+.card-body{padding:22px}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;padding:3px 11px;border-radius:6px}
+.read-time{font-size:13px;color:var(--muted)}
+.card h2{font-size:21px;color:var(--primary);margin-bottom:10px;line-height:1.4;cursor:pointer}
+.card h2:hover{color:var(--accent)}
+.card p{color:var(--muted);font-size:15px}
+.card-footer{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.card-author-mini{display:flex;align-items:center;gap:8px}
+.card-author-mini img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.read-btn{color:var(--accent);font-weight:700;background:none;border:none;cursor:pointer;font-size:15px}
+.delete-btn{color:var(--danger);font-weight:700;background:none;border:1px solid var(--danger);padding:2px 8px;border-radius:5px;cursor:pointer;font-size:12px;margin-left:8px}
+.reader-box{display:none;max-width:820px;margin:30px auto;padding:0 20px}
+.reader-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:32px}
+.reader-cover-img{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin-bottom:20px;display:none}
+.reader-card h2{font-size:28px;color:var(--primary);margin:12px 0 8px}
+.reader-caption{font-size:16px;color:var(--muted);font-style:italic;margin-bottom:12px}
+.reader-meta{font-size:14px;color:var(--muted);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.reader-body{font-size:18px;white-space:pre-line;margin-bottom:28px}
+.author-bio-box{display:flex;align-items:center;gap:16px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:22px}
+.author-bio-box img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);flex-shrink:0}
+.share-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0;margin-bottom:20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.share-btn svg{width:17px;height:17px;flex-shrink:0}
+.share-btn.fb:hover{background:#1877F2;color:#fff;border-color:#1877F2}
+.share-btn.wa:hover{background:#25D366;color:#fff;border-color:#25D366}
+.share-btn.tw:hover{background:#0f172a;color:#fff;border-color:#0f172a}
+.share-btn.tg:hover{background:#0088cc;color:#fff;border-color:#0088cc}
+.share-btn.cp:hover{background:var(--accent);color:#fff;border-color:#var(--accent)}
+.comment-form{display:flex;flex-direction:column;gap:10px;margin:12px 0 18px}
+.comment-form input,.comment-form textarea{padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.comment-item{background:var(--bg);padding:12px 15px;border-radius:8px;margin-bottom:10px;border:1px solid var(--border)}
+.comment-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:32px 20px;margin-top:60px}
+@media(max-width:720px){.admin-grid{grid-template-columns:1fr}.hero h1{font-size:28px}.reader-card{padding:20px}}
+</style>
 </head>
 <body>
-
-    <header>
-        <div class="nav-container">
-            <div class="brand-wrap" onclick="goHome()">
-                <img id="navAvatar" class="nav-avatar" src="" alt="Admin">
-                <span class="logo">Chinta<span>Ghor</span></span>
-            </div>
-            <div class="nav-right">
-                <button type="button" class="btn-pill" onclick="goHome()">🏠 হোম</button>
-                <button type="button" class="btn-pill" id="themeToggle" onclick="toggleDarkMode()">🌙 ডার্ক</button>
-                <button type="button" class="btn-pill" id="adminBtn" onclick="toggleAdminBox()">🔐 অ্যাডমিন</button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Inline Admin Login Box -->
-    <section class="login-box-wrap" id="loginBox">
-        <div class="login-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <h3 style="color:var(--primary);">🔐 অ্যাডমিন লগ-ইন</h3>
-                <button type="button" class="btn-secondary" style="padding:4px 10px;" onclick="toggleAdminBox()">✕</button>
-            </div>
-            <div class="admin-field">
-                <label>ইউজারনেম</label>
-                <input type="text" id="adminUser" value="admin">
-            </div>
-            <div class="admin-field">
-                <label>পাসওয়ার্ড</label>
-                <input type="password" id="adminPass" placeholder="পাসওয়ার্ড লিখুন">
-            </div>
-            <button type="button" class="btn-primary" style="width:100%;" onclick="doAdminLogin()">লগ-ইন করুন</button>
-            <p id="loginMsg" style="color:var(--danger); font-size:13px; margin-top:8px;"></p>
-            <p style="font-size:12px; color:var(--muted); margin-top:8px;">ইউজারনেম: <strong>admin</strong> | পাসওয়ার্ড: <strong>chinta2026</strong></p>
-        </div>
-    </section>
-
-    <!-- Admin Dashboard -->
-    <section class="admin-panel" id="adminPanel">
-        <div class="admin-box">
-            <div class="admin-header">
-                <h3>⚙️ অ্যাডমিন ড্যাশবোর্ড</h3>
-                <button type="button" class="btn-secondary" onclick="doAdminLogout()">লগ-আউট</button>
-            </div>
-
-            <!-- Admin Profile Settings -->
-            <div class="admin-section-title">👤 লেখক / অ্যাডমিন প্রোফাইল (নাম ও ছবি)</div>
-            <div class="profile-preview-row">
-                <img id="adminPreviewImg" class="profile-preview-img" src="" alt="Preview">
-                <div>
-                    <p style="font-size:13px; color:var(--muted);">আপনার ছবি ও নাম এখানে সেট করলে পুরো ওয়েবসাইটে দেখাবে।</p>
-                </div>
-            </div>
-            <div class="admin-grid">
-                <div class="admin-field">
-                    <label>আপনার নাম (লেখক হিসেবে দেখাবে)</label>
-                    <input type="text" id="adminNameInput" placeholder="যেমন: সাগর রায়">
-                </div>
-                <div class="admin-field">
-                    <label>ছবি আপলোড করুন (গ্যালারি/কম্পিউটার থেকে)</label>
-                    <input type="file" id="adminPhotoFile" accept="image/*" onchange="handlePhotoUpload(event)">
-                </div>
-            </div>
-            <div class="admin-grid">
-                <div class="admin-field">
-                    <label>অথবা ছবির সরাসরি লিংক (Image URL)</label>
-                    <input type="text" id="adminPhotoUrlInput" placeholder="https://..." oninput="updatePhotoFromUrl()">
-                </div>
-                <div class="admin-field">
-                    <label>সংক্ষিপ্ত পরিচয় (Bio)</label>
-                    <input type="text" id="adminBioInput" placeholder="যেমন: লেখক, চিন্তক ও ব্লগার">
-                </div>
-            </div>
-            <button type="button" class="btn-secondary" onclick="saveAdminProfile()">✅ প্রোফাইল সেভ করুন</button>
-
-            <!-- New Post Form -->
-            <div class="admin-section-title" style="margin-top:24px;">✍️ নতুন লেখা প্রকাশ করুন</div>
-            <div class="admin-grid">
-                <div class="admin-field">
-                    <label>লেখার শিরোনাম</label>
-                    <input type="text" id="postTitleInput" placeholder="যেমন: নীরবতার সৌন্দর্য">
-                </div>
-                <div class="admin-field">
-                    <label>ক্যাটাগরি (নিজের ইচ্ছামতো লিখুন বা বাছাই করুন)</label>
-                    <input type="text" id="postCategoryInput" list="categorySuggestions" placeholder="যেমন: জীবনবোধ, গল্প, কবিতা, ভ্রমণ...">
-                    <datalist id="categorySuggestions">
-                        <option value="জীবনবোধ">
-                        <option value="প্রবন্ধ">
-                        <option value="গল্প">
-                        <option value="কবিতা">
-                        <option value="প্রযুক্তি ও ভাবনা">
-                    </datalist>
-                </div>
-            </div>
-            <div class="admin-field">
-                <label>সংক্ষিপ্ত ক্যাপশন (হোমপেজ কার্ডে দেখাবে)</label>
-                <input type="text" id="postCaptionInput" placeholder="লেখাটির মূল ভাব নিয়ে ১-২ লাইনের আকর্ষণীয় ক্যাপশন লিখুন...">
-            </div>
-            <div class="admin-field">
-                <label>সম্পূর্ণ লেখা</label>
-                <textarea id="postContentInput" rows="6" placeholder="এখানে আপনার সম্পূর্ণ লেখাটি লিখুন..."></textarea>
-            </div>
-            <div class="admin-actions">
-                <button type="button" class="btn-primary" onclick="addNewPost()">পাবলিশ করুন</button>
-                <button type="button" class="btn-secondary" onclick="downloadUpdatedSite()">⬇️ আপডেটেড index.html ডাউনলোড</button>
-            </div>
-            <p style="font-size:13px; color:var(--muted); margin-top:10px;">
-                * নোট: প্রোফাইল বা নতুন লেখা সেভ করার পর <strong>"⬇️ আপডেটেড index.html ডাউনলোড"</strong> বাটনে ক্লিক করে ফাইলটি GitHub/Vercel-এ আপলোড করলে সব ভিজিটর তা দেখতে পাবেন।
-            </p>
-        </div>
-    </section>
-
-    <!-- Full Post Reader View -->
-    <section class="reader-box" id="readerBox">
-        <div class="reader-card">
-            <button type="button" class="btn-secondary" style="margin-bottom:16px;" onclick="closeReader()">&larr; সব লেখায় ফিরে যান</button>
-            <br>
-            <span class="tag" id="readerCat"></span>
-            <h2 id="readerTitle"></h2>
-            <div class="reader-caption" id="readerCaption"></div>
-            <div class="reader-meta" id="readerMeta"></div>
-            <div class="reader-body" id="readerBody"></div>
-
-            <!-- Author Bio Card -->
-            <div class="author-bio-box">
-                <img id="readerAuthorImg" src="" alt="Author">
-                <div>
-                    <div style="font-size:12px; color:var(--accent); font-weight:700;">লেখক পরিচিতি</div>
-                    <h4 id="readerAuthorName" style="color:var(--primary); font-size:17px;"></h4>
-                    <p id="readerAuthorBio" style="font-size:14px; color:var(--muted);"></p>
-                </div>
-            </div>
-
-            <!-- Social Share Buttons -->
-            <div class="share-bar">
-                <span style="font-size:14px; font-weight:700; color:var(--muted);">শেয়ার করুন:</span>
-                <button type="button" class="share-btn" onclick="shareFacebook()">Facebook</button>
-                <button type="button" class="share-btn" onclick="shareWhatsApp()">WhatsApp</button>
-                <button type="button" class="share-btn" onclick="shareTwitter()">X (Twitter)</button>
-                <button type="button" class="share-btn" id="copyLinkBtn" onclick="copyPostLink()">🔗 আলাদা লিংক কপি করুন</button>
-            </div>
-
-            <div class="comment-section">
-                <h4>পাঠকের মতামত</h4>
-                <div class="comment-form">
-                    <input type="text" id="commentAuthor" placeholder="আপনার নাম">
-                    <textarea id="commentText" rows="2" placeholder="লেখাটি সম্পর্কে আপনার মতামত লিখুন..."></textarea>
-                    <button type="button" class="btn-primary" style="align-self:flex-start;" onclick="submitComment()">মতামত প্রকাশ করুন</button>
-                </div>
-                <div id="commentsList"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Home View -->
-    <div id="homeView">
-        <section class="hero">
-            <div class="hero-author-badge" id="heroAuthorBadge">
-                <img id="heroAuthorImg" src="" alt="Admin">
-                <span id="heroAuthorText">সম্পাদনায়: অ্যাডমিন</span>
-            </div>
-            <h1>চিন্তাঘর (ChintaGhor)</h1>
-            <p>নীরব ভাবনা, জীবনদর্শন, গল্প এবং সমসাময়িক লেখার একটি শান্ত ঠিকানা।</p>
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="লেখার শিরোনাম, ক্যাপশন বা ক্যাটাগরি খুঁজুন..." oninput="drawPosts()">
-            </div>
-        </section>
-
-        <main class="container">
-            <div class="toolbar">
-                <div class="filters" id="filterButtons"></div>
-                <div class="post-count" id="postCount"></div>
-            </div>
-
-            <div class="blog-grid" id="blogGrid"></div>
-        </main>
-    </div>
-
-    <footer>
-        <p id="footerText">&copy; ২০২৬ ChintaGhor (চিন্তাঘর)। সর্বস্বত্ব সংরক্ষিত।</p>
-    </footer>
-
-    <script id="siteDataScript">
-        var siteProfile = {
-            name: "অ্যাডমিন (ChintaGhor)",
-            bio: "নীরব ভাবনা ও জীবনবোধ নিয়ে লেখালেখি করি।",
-            photo: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f766e'/><text x='50' y='62' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'>চ</text></svg>"
-        };
-
-        var defaultPosts = [
-            {
-                id: 101,
-                title: "চুপ থাকাটাও এক ধরনের শিল্প",
-                category: "জীবনবোধ",
-                caption: "সব কথার উত্তর দিতে নেই। কখনো কখনো নীরবতাই সবচেয়ে বড় জবাব হয়ে দাঁড়ায়...",
-                readTime: "৩ মিনিট পাঠ",
-                date: "১১ ডিসেম্বর, ২০২৬",
-                content: "সব কথার উত্তর দিতে নেই। জীবনের প্রতিটি পরিস্থিতিতে তর্কে জড়ানো বা নিজেকে প্রমাণ করার চেষ্টা মানুষকে মানসিকভাবে ক্লান্ত করে তোলে।\n\nকখনো কখনো নীরবতাই সবচেয়ে বড় জবাব হয়ে দাঁড়ায়। নীরবতা আমাদের নিজের ভেতরের চিন্তাগুলোকে গুছিয়ে নিতে সাহায্য করে এবং অপ্রয়োজনীয় সংঘাত থেকে দূরে রাখে।"
-            },
-            {
-                id: 102,
-                title: "বই পড়ার অভ্যাস কেন আমাদের ভাবনা বদলে দেয়?",
-                category: "প্রবন্ধ",
-                caption: "একটি ভালো বই কেবল তথ্য দেয় না, বরং পৃথিবীকে দেখার নতুন একটি জানালা খুলে দেয়...",
-                readTime: "৪ মিনিট পাঠ",
-                date: "০৮ ডিসেম্বর, ২০২৬",
-                content: "একটি ভালো বই কেবল তথ্য দেয় না, বরং পৃথিবীকে দেখার নতুন একটি জানালা খুলে দেয়।\n\nডিজিটাল যুগে আমাদের মনোযোগের স্থায়িত্ব কমে যাচ্ছে। নিয়মিত বই পড়ার অভ্যাস মস্তিষ্ককে গভীরভাবে চিন্তা করতে শেখায় এবং কল্পনাশক্তি বৃদ্ধি করে।"
-            }
-        ];
-    </script>
-
-    <script>
-        var isAdmin = false;
-        var currentCategory = "all";
-        var currentPostId = null;
-        var posts = defaultPosts.slice();
-        var profile = Object.assign({}, siteProfile);
-
-        // Load saved data from browser if available
-        try {
-            var savedPosts = localStorage.getItem("chintaghor_posts_v3");
-            if (savedPosts) {
-                var parsed = JSON.parse(savedPosts);
-                if (Array.isArray(parsed) && parsed.length > 0) posts = parsed;
-            }
-            var savedProfile = localStorage.getItem("chintaghor_profile_v3");
-            if (savedProfile) {
-                profile = Object.assign(profile, JSON.parse(savedProfile));
-            }
-        } catch (e) {}
-
-        function saveLocalData() {
-            try {
-                localStorage.setItem("chintaghor_posts_v3", JSON.stringify(posts));
-                localStorage.setItem("chintaghor_profile_v3", JSON.stringify(profile));
-            } catch (e) {}
-        }
-
-        function applyProfileUI() {
-            var navImg = document.getElementById("navAvatar");
-            var heroImg = document.getElementById("heroAuthorImg");
-            var heroText = document.getElementById("heroAuthorText");
-            var previewImg = document.getElementById("adminPreviewImg");
-
-            if (profile.photo) {
-                navImg.src = profile.photo;
-                navImg.style.display = "block";
-                heroImg.src = profile.photo;
-                previewImg.src = profile.photo;
-            }
-            heroText.textContent = "সম্পাদনায়: " + profile.name;
-            document.getElementById("footerText").innerHTML = "&copy; ২০২৬ ChintaGhor (চিন্তাঘর) • " + profile.name + " কর্তৃক সর্বস্বত্ব সংরক্ষিত।";
-
-            document.getElementById("adminNameInput").value = profile.name;
-            document.getElementById("adminBioInput").value = profile.bio;
-            if (!profile.photo.startsWith("data:")) {
-                document.getElementById("adminPhotoUrlInput").value = profile.photo;
-            }
-        }
-
-        function handlePhotoUpload(event) {
-            var file = event.target.files[0];
-            if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                var img = new Image();
-                img.onload = function() {
-                    var canvas = document.createElement("canvas");
-                    var maxSize = 250;
-                    var w = img.width, h = img.height;
-                    if (w > h) { if (w > maxSize) { h *= maxSize / w; w = maxSize; } }
-                    else { if (h > maxSize) { w *= maxSize / h; h = maxSize; } }
-                    canvas.width = w;
-                    canvas.height = h;
-                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                    profile.photo = canvas.toDataURL("image/jpeg", 0.85);
-                    document.getElementById("adminPreviewImg").src = profile.photo;
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function updatePhotoFromUrl() {
-            var url = document.getElementById("adminPhotoUrlInput").value.trim();
-            if (url) {
-                profile.photo = url;
-                document.getElementById("adminPreviewImg").src = url;
-            }
-        }
-
-        function saveAdminProfile() {
-            var newName = document.getElementById("adminNameInput").value.trim();
-            var newBio = document.getElementById("adminBioInput").value.trim();
-            if (newName) profile.name = newName;
-            if (newBio) profile.bio = newBio;
-
-            saveLocalData();
-            applyProfileUI();
-            drawPosts();
-            alert("আপনার নাম ও ছবি সেভ হয়েছে! সবার জন্য লাইভ করতে 'আপডেটেড index.html ডাউনলোড' বাটনে চাপুন।");
-        }
-
-        function getBanglaDate() {
-            var months = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
-            var bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-            var toBn = function(num) {
-                return String(num).replace(/\d/g, function(d) { return bnDigits[d]; });
-            };
-            var d = new Date();
-            return toBn(d.getDate()) + " " + months[d.getMonth()] + ", " + toBn(d.getFullYear());
-        }
-
-        function estimateReadTime(text) {
-            var bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-            var words = text.trim().split(/\s+/).length;
-            var mins = Math.max(1, Math.ceil(words / 180));
-            return String(mins).replace(/\d/g, function(d) { return bnDigits[d]; }) + " মিনিট পাঠ";
-        }
-
-        function renderCategoryButtons() {
-            var container = document.getElementById("filterButtons");
-            var categories = ["all"];
-            posts.forEach(function(p) {
-                if (p.category && categories.indexOf(p.category) === -1) {
-                    categories.push(p.category);
-                }
-            });
-
-            container.innerHTML = "";
-            categories.forEach(function(cat) {
-                var btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "filter-btn" + (currentCategory === cat ? " active" : "");
-                btn.textContent = (cat === "all") ? "সব লেখা" : cat;
-                btn.onclick = function() {
-                    currentCategory = cat;
-                    renderCategoryButtons();
-                    drawPosts();
-                };
-                container.appendChild(btn);
-            });
-        }
-
-        function drawPosts() {
-            var grid = document.getElementById("blogGrid");
-            var countEl = document.getElementById("postCount");
-            var searchText = document.getElementById("searchInput").value.toLowerCase().trim();
-
-            var filtered = posts.filter(function(p) {
-                var matchCat = (currentCategory === "all" || p.category === currentCategory);
-                var cap = p.caption || p.excerpt || "";
-                var matchSearch = p.title.toLowerCase().includes(searchText) ||
-                                  cap.toLowerCase().includes(searchText) ||
-                                  p.category.toLowerCase().includes(searchText);
-                return matchCat && matchSearch;
-            });
-
-            countEl.textContent = "মোট লেখা: " + filtered.length + "টি";
-            grid.innerHTML = "";
-
-            if (filtered.length === 0) {
-                grid.innerHTML = "<p style='color:var(--muted); grid-column:1/-1; text-align:center;'>কোনো লেখা পাওয়া যায়নি।</p>";
-                return;
-            }
-
-            filtered.forEach(function(post) {
-                var card = document.createElement("article");
-                card.className = "card";
-                var captionText = post.caption || post.excerpt || "";
-                var deleteHtml = isAdmin ? '<button type="button" class="delete-btn" onclick="deletePost(' + post.id + ')">মুছুন</button>' : '';
-
-                card.innerHTML =
-                    '<div class="card-body">' +
-                        '<div class="card-top">' +
-                            '<span class="tag">' + post.category + '</span>' +
-                            '<span class="read-time">' + post.readTime + '</span>' +
-                        '</div>' +
-                        '<h2 onclick="openReader(' + post.id + ')">' + post.title + '</h2>' +
-                        '<p>' + captionText + '</p>' +
-                    '</div>' +
-                    '<div class="card-footer">' +
-                        '<div class="card-author-mini">' +
-                            '<img src="' + profile.photo + '" alt="">' +
-                            '<span>' + profile.name + ' • ' + post.date + '</span>' +
-                        '</div>' +
-                        '<div>' +
-                            '<button type="button" class="read-btn" onclick="openReader(' + post.id + ')">পড়ুন &rarr;</button>' +
-                            deleteHtml +
-                        '</div>' +
-                    '</div>';
-                grid.appendChild(card);
-            });
-        }
-
-        function goHome() {
-            currentCategory = "all";
-            document.getElementById("searchInput").value = "";
-            closeReader();
-            renderCategoryButtons();
-            drawPosts();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function getPostUrl(id) {
-            var baseUrl = window.location.href.split("#")[0];
-            return baseUrl + "#post-" + id;
-        }
-
-        function openReader(id) {
-            var post = posts.find(function(p) { return p.id === id; });
-            if (!post) return;
-
-            currentPostId = id;
-            // Update browser URL hash so each post has a unique shareable link
-            try {
-                history.replaceState(null, "", "#post-" + id);
-            } catch (e) {
-                window.location.hash = "post-" + id;
-            }
-
-            document.getElementById("homeView").style.display = "none";
-            document.getElementById("readerBox").style.display = "block";
-
-            document.getElementById("readerCat").textContent = post.category;
-            document.getElementById("readerTitle").textContent = post.title;
-            document.getElementById("readerCaption").textContent = post.caption || "";
-            document.getElementById("readerMeta").textContent = "লিখেছেন: " + profile.name + " • " + post.date + " • " + post.readTime;
-            document.getElementById("readerBody").textContent = post.content;
-
-            document.getElementById("readerAuthorImg").src = profile.photo;
-            document.getElementById("readerAuthorName").textContent = profile.name;
-            document.getElementById("readerAuthorBio").textContent = profile.bio;
-
-            renderComments();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-
-        function closeReader() {
-            currentPostId = null;
-            try {
-                history.replaceState(null, "", window.location.pathname + window.location.search);
-            } catch (e) {}
-            document.getElementById("readerBox").style.display = "none";
-            document.getElementById("homeView").style.display = "block";
-        }
-
-        // Social Share Functions with Unique Post URL
-        function shareFacebook() {
-            var url = getPostUrl(currentPostId);
-            window.open("https://facebook.com" + encodeURIComponent(url), "_blank");
-        }
-
-        function shareWhatsApp() {
-            var post = posts.find(function(p) { return p.id === currentPostId; });
-            if (!post) return;
-            var url = getPostUrl(currentPostId);
-            var text = post.title + "\n" + (post.caption || "") + "\nপড়ুন এখানে: " + url;
-            window.open("https://whatsapp.com" + encodeURIComponent(text), "_blank");
-        }
-
-        function shareTwitter() {
-            var post = posts.find(function(p) { return p.id === currentPostId; });
-            if (!post) return;
-            var url = getPostUrl(currentPostId);
-            window.open("https://twitter.com" + encodeURIComponent(post.title) + "&url=" + encodeURIComponent(url), "_blank");
-        }
-
-        function copyPostLink() {
-            var url = getPostUrl(currentPostId);
-            navigator.clipboard.writeText(url).then(function() {
-                var btn = document.getElementById("copyLinkBtn");
-                btn.textContent = "✅ লিংক কপি হয়েছে!";
-                setTimeout(function() {
-                    btn.textContent = "🔗 আলাদা লিংক কপি করুন";
-                }, 2200);
-            });
-        }
-
-        // Comments
-        function getCommentsKey(id) {
-            return "chintaghor_comments_" + id;
-        }
-
-        function renderComments() {
-            var list = document.getElementById("commentsList");
-            var comments = [];
-            try {
-                comments = JSON.parse(localStorage.getItem(getCommentsKey(currentPostId))) || [];
-            } catch (e) {}
-
-            list.innerHTML = "";
-            if (comments.length === 0) {
-                list.innerHTML = "<p style='color:var(--muted); font-size:14px;'>এখনো কোনো মতামত নেই। প্রথম মতামতটি আপনিই দিন!</p>";
-                return;
-            }
-
-            comments.forEach(function(c) {
-                var div = document.createElement("div");
-                div.className = "comment-item";
-                div.innerHTML = "<strong>" + c.author + "</strong> <span style='font-size:12px; color:var(--muted);'>(" + c.date + ")</span><p style='margin-top:4px;'>" + c.text + "</p>";
-                list.appendChild(div);
-            });
-        }
-
-        function submitComment() {
-            var author = document.getElementById("commentAuthor").value.trim() || "নামহীন পাঠক";
-            var text = document.getElementById("commentText").value.trim();
-            if (!text) {
-                alert("দয়া করে আপনার মতামত লিখুন।");
-                return;
-            }
-
-            var comments = [];
-            try {
-                comments = JSON.parse(localStorage.getItem(getCommentsKey(currentPostId))) || [];
-            } catch (e) {}
-
-            comments.unshift({
-                author: author,
-                text: text,
-                date: getBanglaDate()
-            });
-
-            localStorage.setItem(getCommentsKey(currentPostId), JSON.stringify(comments));
-            document.getElementById("commentText").value = "";
-            renderComments();
-        }
-
-        // Dark Mode
-        function toggleDarkMode() {
-            document.body.classList.toggle("dark");
-            var isDark = document.body.classList.contains("dark");
-            document.getElementById("themeToggle").textContent = isDark ? "☀️ লাইট" : "🌙 ডার্ক";
-            localStorage.setItem("chintaghor_dark", isDark ? "1" : "0");
-        }
-
-        if (localStorage.getItem("chintaghor_dark") === "1") {
-            document.body.classList.add("dark");
-            document.getElementById("themeToggle").textContent = "☀️ লাইট";
-        }
-
-        // Admin Login & Dashboard
-        function toggleAdminBox() {
-            if (isAdmin) {
-                var panel = document.getElementById("adminPanel");
-                panel.style.display = (panel.style.display === "block") ? "none" : "block";
-                return;
-            }
-            var box = document.getElementById("loginBox");
-            box.style.display = (box.style.display === "block") ? "none" : "block";
-        }
-
-        function doAdminLogin() {
-            var u = document.getElementById("adminUser").value.trim();
-            var p = document.getElementById("adminPass").value.trim();
-            var msg = document.getElementById("loginMsg");
-
-            if (u === "admin" && p === "chinta2026") {
-                isAdmin = true;
-                msg.textContent = "";
-                document.getElementById("loginBox").style.display = "none";
-                document.getElementById("adminPanel").style.display = "block";
-                document.getElementById("adminBtn").classList.add("admin-active");
-                document.getElementById("adminBtn").textContent = "✅ ড্যাশবোর্ড";
-                drawPosts();
-            } else {
-                msg.textContent = "ভুল ইউজারনেম বা পাসওয়ার্ড!";
-            }
-        }
-
-        function doAdminLogout() {
-            isAdmin = false;
-            document.getElementById("adminPanel").style.display = "none";
-            document.getElementById("adminBtn").classList.remove("admin-active");
-            document.getElementById("adminBtn").textContent = "🔐 অ্যাডমিন";
-            drawPosts();
-        }
-
-        function addNewPost() {
-            var title = document.getElementById("postTitleInput").value.trim();
-            var category = document.getElementById("postCategoryInput").value.trim() || "সাধারণ";
-            var caption = document.getElementById("postCaptionInput").value.trim();
-            var content = document.getElementById("postContentInput").value.trim();
-
-            if (!title || !content) {
-                alert("লেখার শিরোনাম এবং সম্পূর্ণ লেখা দুটিই পূরণ করুন।");
-                return;
-            }
-
-            if (!caption) {
-                caption = content.length > 115 ? content.substring(0, 115) + "..." : content;
-            }
-
-            var newPost = {
-                id: Date.now(),
-                title: title,
-                category: category,
-                caption: caption,
-                readTime: estimateReadTime(content),
-                date: getBanglaDate(),
-                content: content
-            };
-
-            posts.unshift(newPost);
-            saveLocalData();
-
-            document.getElementById("postTitleInput").value = "";
-            document.getElementById("postCategoryInput").value = "";
-            document.getElementById("postCaptionInput").value = "";
-            document.getElementById("postContentInput").value = "";
-
-            renderCategoryButtons();
-            drawPosts();
-            alert("লেখাটি প্রকাশিত হয়েছে! সবার জন্য লাইভ করতে '⬇️ আপডেটেড index.html ডাউনলোড' বাটনে চাপুন।");
-        }
-
-        function deletePost(id) {
-            if (!confirm("আপনি কি নিশ্চিতভাবে এই লেখাটি মুছে ফেলতে চান?")) return;
-            posts = posts.filter(function(p) { return p.id !== id; });
-            saveLocalData();
-            renderCategoryButtons();
-            drawPosts();
-        }
-
-        function downloadUpdatedSite() {
-            var docClone = document.documentElement.cloneNode(true);
-            var dataScript = docClone.querySelector("#siteDataScript");
-            if (dataScript) {
-                dataScript.textContent =
-                    "\n        var siteProfile = " + JSON.stringify(profile, null, 4) + ";\n\n" +
-                    "        var defaultPosts = " + JSON.stringify(posts, null, 4) + ";\n    ";
-            }
-            var adminPanel = docClone.querySelector("#adminPanel");
-            if (adminPanel) adminPanel.style.display = "none";
-            var loginBox = docClone.querySelector("#loginBox");
-            if (loginBox) loginBox.style.display = "none";
-            var adminBtn = docClone.querySelector("#adminBtn");
-            if (adminBtn) {
-                adminBtn.classList.remove("admin-active");
-                adminBtn.textContent = "🔐 অ্যাডমিন";
-            }
-
-            var htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
-            var blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-            var a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "index.html";
-            a.click();
-        }
-
-        // Open direct post if URL contains #post-ID
-        function checkHashOnLoad() {
-            var hash = window.location.hash;
-            if (hash && hash.startsWith("#post-")) {
-                var id = Number(hash.replace("#post-", ""));
-                if (id) openReader(id);
-            }
-        }
-
-        // Initialize
+<header>
+<div class="nav-container">
+<div class="brand-wrap" id="brandHomeBtn"><img id="navAvatar" class="nav-avatar" src="" alt="Admin"><span class="logo">Chinta<span>Ghor</span></span></div>
+<div class="nav-right">
+<button type="button" class="btn-pill" id="navHomeBtn">🏠 হোম</button>
+<button type="button" class="btn-pill" id="themeToggle">🌙 ডার্ক</button>
+<button type="button" class="btn-pill" id="adminBtn">🔐 অ্যাডমিন</button>
+</div>
+</div>
+</header>
+
+<section class="login-box-wrap" id="loginBox">
+<div class="login-card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="color:var(--primary)">🔐 সিকিউর অ্যাডমিন লগ-ইন</h3><button type="button" class="btn-secondary" style="padding:4px 10px" id="closeLoginBtn">✕</button></div>
+<div class="admin-field"><label>অ্যাডমিন ইমেইল</label><input type="email" id="adminEmail" placeholder="আপনার ইমেইল লিখুন"></div>
+<div class="admin-field"><label>পাসওয়ার্ড</label><input type="password" id="adminPass" placeholder="আপনার গোপন পাসওয়ার্ড"></div>
+<button type="button" class="btn-primary" style="width:100%" id="doLoginBtn">লগ-ইন করুন</button>
+<p id="loginMsg" style="color:var(--danger);font-size:13px;margin-top:8px"></p>
+</div>
+</section>
+
+<section class="admin-panel" id="adminPanel">
+<div class="admin-box">
+<div class="admin-header"><h3>⚙️ অ্যাডমিন ড্যাশবোর্ড</h3><button type="button" class="btn-secondary" id="doLogoutBtn">লগ-আউট</button></div>
+<div class="admin-section-title">👤 লেখক / অ্যাডমিন প্রোফাইল (নাম ও ছবি)</div>
+<div class="profile-preview-row"><img id="adminPreviewImg" class="profile-preview-img" src="" alt="Preview"><p style="font-size:13px;color:var(--muted)">আপনার নাম, পরিচয় ও ছবি সেভ করলে সরাসরি ওয়েবসাইটে লাইভ হয়ে যাবে।</p></div>
+<div class="admin-grid">
+<div class="admin-field"><label>আপনার নাম</label><input type="text" id="adminNameInput" placeholder="যেমন: সাগর রায়"></div>
+<div class="admin-field"><label>ছবি আপলোড করুন (গ্যালারি/কম্পিউটার থেকে)</label><input type="file" id="adminPhotoFile" accept="image/*"></div>
+</div>
+<div class="admin-grid">
+<div class="admin-field"><label>অথবা ছবির সরাসরি লিংক (Image URL)</label><input type="text" id="adminPhotoUrlInput" placeholder="https://..."></div>
+<div class="admin-field"><label>সংক্ষিপ্ত পরিচয় (Bio)</label><input type="text" id="adminBioInput" placeholder="যেমন: লেখক, চিন্তক ও ব্লগার"></div>
+</div>
+<button type="button" class="btn-secondary" id="saveProfileBtn">✅ প্রোফাইল সেভ করুন</button>
+
+<div class="admin-section-title" style="margin-top:24px">✍️ নতুন লেখা প্রকাশ করুন</div>
+<div class="admin-grid">
+<div class="admin-field"><label>লেখার শিরোনাম</label><input type="text" id="postTitleInput" placeholder="যেমন: নীরবতার সৌন্দর্য"></div>
+<div class="admin-field"><label>ক্যাটাগরি (নিজের ইচ্ছামতো লিখুন)</label><input type="text" id="postCategoryInput" list="categorySuggestions" placeholder="যেমন: জীবনবোধ, গল্প, কবিতা..."><datalist id="categorySuggestions"><option value="জীবনবোধ"><option value="প্রবন্ধ"><option value="গল্প"><option value="কবিতা"><option value="প্রযুক্তি ও ভাবনা"></datalist></div>
+</div>
+<div class="admin-grid">
+<div class="admin-field"><label>পোস্টের ছবি আপলোড করুন (ঐচ্ছিক)</label><input type="file" id="postPhotoFile" accept="image/*"><img id="postPhotoPreview" class="post-img-preview" src="" alt="Post Preview"></div>
+<div class="admin-field"><label>অথবা পোস্টের ছবির লিংক (Image URL)</label><input type="text" id="postPhotoUrlInput" placeholder="https://..."></div>
+</div>
+<div class="admin-field"><label>সংক্ষিপ্ত ক্যাপশন (হোমপেজে দেখাবে)</label><input type="text" id="postCaptionInput" placeholder="লেখাটির মূল ভাব নিয়ে ১-২ লাইনের ক্যাপশন লিখুন..."></div>
+<div class="admin-field"><label>সম্পূর্ণ লেখা</label><textarea id="postContentInput" rows="6" placeholder="এখানে আপনার সম্পূর্ণ লেখাটি লিখুন..."></textarea></div>
+<button type="button" class="btn-primary" id="publishPostBtn">🚀 সরাসরি লাইভ পাবলিশ করুন</button>
+</div>
+</section>
+
+<section class="reader-box" id="readerBox">
+<div class="reader-card">
+<button type="button" class="btn-secondary" style="margin-bottom:16px" id="backToHomeBtn">&larr; সব লেখায় ফিরে যান</button>
+<img id="readerCoverImg" class="reader-cover-img" src="" alt="Post Image">
+<div><span class="tag" id="readerCat"></span></div>
+<h2 id="readerTitle"></h2>
+<div class="reader-caption" id="readerCaption"></div>
+<div class="reader-meta" id="readerMeta"></div>
+<div class="reader-body" id="readerBody"></div>
+<div class="author-bio-box"><img id="readerAuthorImg" src="" alt="Author"><div><div style="font-size:12px;color:var(--accent);font-weight:700">লেখক পরিচিতি</div><h4 id="readerAuthorName" style="color:var(--primary);font-size:17px"></h4><p id="readerAuthorBio" style="font-size:14px;color:var(--muted)"></p></div></div>
+<div class="share-bar">
+<span style="font-size:14px;font-weight:700;color:var(--muted)">শেয়ার করুন:</span>
+<button type="button" class="share-btn fb" id="shareFbBtn"><svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</button>
+<button type="button" class="share-btn wa" id="shareWaBtn"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0z"/></svg>WhatsApp</button>
+<button type="button" class="share-btn tw" id="shareTwBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X (Twitter)</button>
+<button type="button" class="share-btn tg" id="shareTgBtn"><svg viewBox="0 0 24 24" fill="#0088cc"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</button>
+<button type="button" class="share-btn cp" id="copyLinkBtn">🔗 আলাদা লিংক কপি করুন</button>
+</div>
+<div>
+<h4>পাঠকের মতামত</h4>
+<div class="comment-form"><input type="text" id="commentAuthor" placeholder="আপনার নাম"><textarea id="commentText" rows="2" placeholder="লেখাটি সম্পর্কে আপনার মতামত লিখুন..."></textarea><button type="button" class="btn-primary" style="align-self:flex-start" id="submitCommentBtn">মতামত প্রকাশ করুন</button></div>
+<div id="commentsList"></div>
+</div>
+</div>
+</section>
+
+<div id="homeView">
+<section class="hero">
+<div class="hero-author-badge"><img id="heroAuthorImg" src="" alt="Admin"><span id="heroAuthorText">সম্পাদনায়: অ্যাডমিন</span></div>
+<h1>চিন্তাঘর (ChintaGhor)</h1>
+<p>নীরব ভাবনা, জীবনদর্শন, গল্প এবং সমসাময়িক লেখার একটি শান্ত ঠিকানা।</p>
+<div class="search-box"><input type="text" id="searchInput" placeholder="লেখার শিরোনাম, ক্যাপশন বা ক্যাটাগরি খুঁজুন..."></div>
+</section>
+<main class="container">
+<div class="toolbar"><div class="filters" id="filterButtons"></div><div class="post-count" id="postCount">লোড হচ্ছে...</div></div>
+<div class="blog-grid" id="blogGrid"></div>
+</main>
+</div>
+<footer><p id="footerText">&copy; ২০২৬ ChintaGhor (চিন্তাঘর)। সর্বস্বত্ব সংরক্ষিত।</p></footer>
+<script type="module">
+import { initializeApp } from "https://gstatic.com";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
+import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy } from "https://gstatic.com";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCM3Ya_L0Zf1KqlMYFbSVbVQwC1h8Vuu1M",
+  authDomain: "firebaseapp.com",
+  projectId: "chintaghor-e099c",
+  storageBucket: "chintaghor-e099c.firebasestorage.app",
+  messagingSenderId: "347135312020",
+  appId: "1:347135312020:web:4f24ece98c5febc6e17481",
+  measurementId: "G-D5PHFJ8YCW"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let isAdmin = false;
+let currentCategory = "all";
+let currentPostId = null;
+let allPosts = [];
+let allComments = [];
+let newPostImageBase64 = "";
+
+const defaultAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100'><rect width='100' height='100' fill='%230f766e'/><text x='50' y='62' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'>চ</text></svg>";
+let profile = { name: "অ্যাডমিন (ChintaGhor)", bio: "নীরব ভাবনা ও জীবনবোধ নিয়ে লেখালেখি করি।", photo: defaultAvatar };
+
+function applyProfileUI() {
+    const img = profile.photo || defaultAvatar;
+    document.getElementById("navAvatar").src = img;
+    document.getElementById("heroAuthorImg").src = img;
+    document.getElementById("adminPreviewImg").src = img;
+    document.getElementById("heroAuthorText").textContent = "সম্পাদনায়: " + profile.name;
+    document.getElementById("footerText").innerHTML = "&copy; ২০২৬ ChintaGhor (চিন্তাঘর) • " + profile.name + " কর্তৃক সর্বস্বত্ব সংরক্ষিত।";
+    document.getElementById("adminNameInput").value = profile.name;
+    document.getElementById("adminBioInput").value = profile.bio;
+    if (!img.startsWith("data:")) document.getElementById("adminPhotoUrlInput").value = img;
+}
+applyProfileUI();
+
+onSnapshot(doc(db, "settings", "profile"), (snap) => {
+    if (snap.exists()) {
+        profile = Object.assign(profile, snap.data());
         applyProfileUI();
-        renderCategoryButtons();
         drawPosts();
-        checkHashOnLoad();
-        window.addEventListener("hashchange", checkHashOnLoad);
-    </script>
+    }
+});
+
+onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
+    allPosts = [];
+    snap.forEach((d) => allPosts.push({ id: d.id, ...d.data() }));
+    renderCategoryButtons();
+    drawPosts();
+    checkHashOnLoad();
+});
+
+onSnapshot(query(collection(db, "comments"), orderBy("createdAt", "desc")), (snap) => {
+    allComments = [];
+    snap.forEach((d) => allComments.push({ id: d.id, ...d.data() }));
+    if (currentPostId) renderComments();
+});
+
+onAuthStateChanged(auth, (user) => {
+    isAdmin = !!user;
+    const btn = document.getElementById("adminBtn");
+    if (isAdmin) {
+        document.getElementById("loginBox").style.display = "none";
+        btn.classList.add("admin-active");
+        btn.textContent = "✅ ড্যাশবোর্ড";
+    } else {
+        document.getElementById("adminPanel").style.display = "none";
+        btn.classList.remove("admin-active");
+        btn.textContent = "🔐 অ্যাডমিন";
+    }
+    drawPosts();
+    if (currentPostId) renderComments();
+});
+
+document.getElementById("adminBtn").onclick = () => {
+    if (isAdmin) {
+        const p = document.getElementById("adminPanel");
+        p.style.display = (p.style.display === "block") ? "none" : "block";
+    } else {
+        const b = document.getElementById("loginBox");
+        b.style.display = (b.style.display === "block") ? "none" : "block";
+    }
+};
+
+document.getElementById("closeLoginBtn").onclick = () => {
+    document.getElementById("loginBox").style.display = "none";
+};
+
+document.getElementById("doLoginBtn").onclick = async () => {
+    const email = document.getElementById("adminEmail").value.trim();
+    const pass = document.getElementById("adminPass").value.trim();
+    const msg = document.getElementById("loginMsg");
+    if (!email || !pass) { msg.textContent = "ইমেইল এবং পাসওয়ার্ড দিন।"; return; }
+    try {
+        msg.textContent = "যাচাই করা হচ্ছে...";
+        await signInWithEmailAndPassword(auth, email, pass);
+        msg.textContent = "";
+        document.getElementById("adminPanel").style.display = "block";
+    } catch (e) {
+        msg.textContent = "ভুল ইমেইল বা পাসওয়ার্ড!";
+    }
+};
+
+document.getElementById("doLogoutBtn").onclick = () => signOut(auth);
+
+function compressImage(file, maxW, callback) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL("image/jpeg", 0.8));
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+document.getElementById("adminPhotoFile").onchange = (e) => {
+    if (e.target.files[0]) {
+        compressImage(e.target.files[0], 250, (dataUrl) => {
+            profile.photo = dataUrl;
+            document.getElementById("adminPreviewImg").src = dataUrl;
+        });
+    }
+};
+
+document.getElementById("adminPhotoUrlInput").oninput = (e) => {
+    const url = e.target.value.trim();
+    if (url) { profile.photo = url; document.getElementById("adminPreviewImg").src = url; }
+};
+
+document.getElementById("saveProfileBtn").onclick = async () => {
+    const name = document.getElementById("adminNameInput").value.trim();
+    const bio = document.getElementById("adminBioInput").value.trim();
+    if (name) profile.name = name;
+    if (bio) profile.bio = bio;
+    try {
+        await setDoc(doc(db, "settings", "profile"), profile);
+        alert("✅ আপনার নাম ও ছবি সরাসরি লাইভ হয়েছে!");
+    } catch (e) {
+        alert("ত্রুটি: " + e.message);
+    }
+};
+
+document.getElementById("postPhotoFile").onchange = (e) => {
+    if (e.target.files[0]) {
+        compressImage(e.target.files[0], 800, (dataUrl) => {
+            newPostImageBase64 = dataUrl;
+            const prev = document.getElementById("postPhotoPreview");
+            prev.src = dataUrl; prev.style.display = "block";
+        });
+    }
+};
+
+document.getElementById("postPhotoUrlInput").oninput = (e) => {
+    const url = e.target.value.trim();
+    const prev = document.getElementById("postPhotoPreview");
+    if (url) { newPostImageBase64 = url; prev.src = url; prev.style.display = "block"; }
+    else { newPostImageBase64 = ""; prev.style.display = "none"; }
+};
+
+function getBanglaDate() {
+    const months = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+    const bn = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+    const toBn = (n) => String(n).replace(/\d/g, d => bn[d]);
+    const d = new Date();
+    return toBn(d.getDate()) + " " + months[d.getMonth()] + ", " + toBn(d.getFullYear());
+}
+
+function estimateReadTime(text) {
+    const bn = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+    const mins = Math.max(1, Math.ceil(text.trim().split(/\s+/).length / 180));
+    return String(mins).replace(/\d/g, d => bn[d]) + " মিনিট পাঠ";
+}
+
+document.getElementById("publishPostBtn").onclick = async () => {
+    const btn = document.getElementById("publishPostBtn");
+    const title = document.getElementById("postTitleInput").value.trim();
+    const category = document.getElementById("postCategoryInput").value.trim() || "সাধারণ";
+    let caption = document.getElementById("postCaptionInput").value.trim();
+    const content = document.getElementById("postContentInput").value.trim();
+    if (!title || !content) { alert("শিরোনাম এবং সম্পূর্ণ লেখা পূরণ করুন।"); return; }
+    if (!caption) caption = content.length > 115 ? content.substring(0, 115) + "..." : content;
+
+    btn.disabled = true; btn.textContent = "পাবলিশ হচ্ছে...";
+    try {
+        await addDoc(collection(db, "posts"), {
+            title, category, caption, content,
+            image: newPostImageBase64 || "",
+            readTime: estimateReadTime(content),
+            date: getBanglaDate(),
+            createdAt: Date.now()
+        });
+        document.getElementById("postTitleInput").value = "";
+        document.getElementById("postCategoryInput").value = "";
+        document.getElementById("postCaptionInput").value = "";
+        document.getElementById("postContentInput").value = "";
+        document.getElementById("postPhotoFile").value = "";
+        document.getElementById("postPhotoUrlInput").value = "";
+        document.getElementById("postPhotoPreview").style.display = "none";
+        newPostImageBase64 = "";
+        alert("🚀 লেখাটি সফলভাবে লাইভ হয়েছে!");
+    } catch (e) {
+        alert("পাবলিশ ব্যর্থ হয়েছে: " + e.message);
+    } finally {
+        btn.disabled = false; btn.textContent = "🚀 সরাসরি লাইভ পাবলিশ করুন";
+    }
+};
+
+window.deletePost = async (id) => {
+    if (!confirm("আপনি কি নিশ্চিতভাবে এই লেখাটি মুছে ফেলতে চান?")) return;
+    await deleteDoc(doc(db, "posts", id));
+};
+
+function renderCategoryButtons() {
+    const container = document.getElementById("filterButtons");
+    const cats = ["all"];
+    allPosts.forEach(p => { if (p.category && !cats.includes(p.category)) cats.push(p.category); });
+    container.innerHTML = "";
+    cats.forEach(cat => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-btn" + (currentCategory === cat ? " active" : "");
+        b.textContent = (cat === "all") ? "সব লেখা" : cat;
+        b.onclick = () => { currentCategory = cat; renderCategoryButtons(); drawPosts(); };
+        container.appendChild(b);
+    });
+}
+
+function drawPosts() {
+    const grid = document.getElementById("blogGrid");
+    const countEl = document.getElementById("postCount");
+    const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    const filtered = allPosts.filter(p => {
+        const mc = (currentCategory === "all" || p.category === currentCategory);
+        const ms = p.title.toLowerCase().includes(q) || (p.caption || "").toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return mc && ms;
+    });
+
+    countEl.textContent = "মোট লেখা: " + filtered.length + "টি";
+    grid.innerHTML = "";
+    if (filtered.length === 0) {
+        grid.innerHTML = "<p style='color:var(--muted);grid-column:1/-1;text-align:center;padding:30px 0'>এখনো কোনো লেখা প্রকাশিত হয়নি।</p>";
+        return;
+    }
+
+    filtered.forEach(post => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const imgHtml = post.image ? `<img class="card-cover" src="${post.image}" onclick="openReader('${post.id}')" alt="">` : "";
+        const delHtml = isAdmin ? `<button type="button" class="delete-btn" onclick="deletePost('${post.id}')">মুছুন</button>` : "";
+        card.innerHTML = `${imgHtml}
+            <div class="card-body">
+                <div class="card-top"><span class="tag">${post.category}</span><span class="read-time">${post.readTime}</span></div>
+                <h2 onclick="openReader('${post.id}')">${post.title}</h2>
+                <p>${post.caption || ""}</p>
+            </div>
+            <div class="card-footer">
+                <div class="card-author-mini"><img src="${profile.photo || defaultAvatar}"><span>${profile.name} • ${post.date}</span></div>
+                <div><button type="button" class="read-btn" onclick="openReader('${post.id}')">পড়ুন &rarr;</button>${delHtml}</div>
+            </div>`;
+        grid.appendChild(card);
+    });
+}
+document.getElementById("searchInput").oninput = drawPosts;
+
+window.openReader = (id) => {
+    const post = allPosts.find(p => p.id === id);
+    if (!post) return;
+    currentPostId = id;
+    try { history.replaceState(null, "", "#post-" + id); } catch (e) {}
+    document.getElementById("homeView").style.display = "none";
+    document.getElementById("readerBox").style.display = "block";
+
+    const cover = document.getElementById("readerCoverImg");
+    if (post.image) { cover.src = post.image; cover.style.display = "block"; }
+    else { cover.style.display = "none"; }
+
+    document.getElementById("readerCat").textContent = post.category;
+    document.getElementById("readerTitle").textContent = post.title;
+    document.getElementById("readerCaption").textContent = post.caption || "";
+    document.getElementById("readerMeta").textContent = "লিখেছেন: " + profile.name + " • " + post.date + " • " + post.readTime;
+    document.getElementById("readerBody").textContent = post.content;
+    document.getElementById("readerAuthorImg").src = profile.photo || defaultAvatar;
+    document.getElementById("readerAuthorName").textContent = profile.name;
+    document.getElementById("readerAuthorBio").textContent = profile.bio;
+    renderComments();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+function closeReader() {
+    currentPostId = null;
+    try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+    document.getElementById("readerBox").style.display = "none";
+    document.getElementById("homeView").style.display = "block";
+}
+document.getElementById("backToHomeBtn").onclick = closeReader;
+document.getElementById("brandHomeBtn").onclick = () => { currentCategory = "all"; closeReader(); renderCategoryButtons(); drawPosts(); };
+document.getElementById("navHomeBtn").onclick = () => { currentCategory = "all"; closeReader(); renderCategoryButtons(); drawPosts(); };
+
+function getPostUrl() { return window.location.href.split("#")[0] + "#post-" + currentPostId; }
+document.getElementById("shareFbBtn").onclick = () => window.open("https://facebook.com" + encodeURIComponent(getPostUrl()), "_blank");
+document.getElementById("shareWaBtn").onclick = () => {
+    const p = allPosts.find(x => x.id === currentPostId);
+    window.open("https://whatsapp.com" + encodeURIComponent((p ? p.title : "") + "\nপড়ুন এখানে: " + getPostUrl()), "_blank");
+};
+document.getElementById("shareTwBtn").onclick = () => {
+    const p = allPosts.find(x => x.id === currentPostId);
+    window.open("https://twitter.com" + encodeURIComponent(p ? p.title : "") + "&url=" + encodeURIComponent(getPostUrl()), "_blank");
+};
+document.getElementById("shareTgBtn").onclick = () => {
+    const p = allPosts.find(x => x.id === currentPostId);
+    window.open("https://t.me" + encodeURIComponent(getPostUrl()) + "&text=" + encodeURIComponent(p ? p.title : ""), "_blank");
+};
+document.getElementById("copyLinkBtn").onclick = () => {
+    navigator.clipboard.writeText(getPostUrl()).then(() => {
+        const b = document.getElementById("copyLinkBtn");
+        b.textContent = "✅ লিংক কপি হয়েছে!";
+        setTimeout(() => b.textContent = "🔗 আলাদা লিংক কপি করুন", 2000);
+    });
+};
+
+window.deleteComment = async (cid) => {
+    if (!confirm("মতামতটি মুছে ফেলতে চান?")) return;
+    await deleteDoc(doc(db, "comments", cid));
+};
+
+function renderComments() {
+    const list = document.getElementById("commentsList");
+    const filtered = allComments.filter(c => c.postId === currentPostId);
+    list.innerHTML = "";
+    if (filtered.length === 0) {
+        list.innerHTML = "<p style='color:var(--muted);font-size:14px'>এখনো কোনো মতামত নেই। প্রথম মতামতটি আপনিই দিন!</p>";
+        return;
+    }
+    filtered.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "comment-item";
+        const delBtn = isAdmin ? `<button type="button" class="delete-btn" onclick="deleteComment('${c.id}')">🗑️ মুছুন</button>` : "";
+        div.innerHTML = `<div class="comment-header"><div><strong>${c.author}</strong> <span style="font-size:12px;color:var(--muted)">(${c.date})</span></div>${delBtn}</div><p style="margin-top:4px">${c.text}</p>`;
+        list.appendChild(div);
+    });
+}
+
+document.getElementById("submitCommentBtn").onclick = async () => {
+    const author = document.getElementById("commentAuthor").value.trim() || "নামহীন পাঠক";
+    const text = document.getElementById("commentText").value.trim();
+    if (!text) { alert("আপনার মতামত লিখুন।"); return; }
+    await addDoc(collection(db, "comments"), { postId: currentPostId, author, text, date: getBanglaDate(), createdAt: Date.now() });
+    document.getElementById("commentText").value = "";
+};
+
+document.getElementById("themeToggle").onclick = () => {
+    document.body.classList.toggle("dark");
+    const d = document.body.classList.contains("dark");
+    document.getElementById("themeToggle").textContent = d ? "☀️ লাইট" : "🌙 ডার্ক";
+    localStorage.setItem("chintaghor_dark", d ? "1" : "0");
+};
+if (localStorage.getItem("chintaghor_dark") === "1") {
+    document.body.classList.add("dark");
+    document.getElementById("themeToggle").textContent = "☀️ লাইট";
+}
+
+function checkHashOnLoad() {
+    const h = window.location.hash;
+    if (h && h.startsWith("#post-")) {
+        const id = h.replace("#post-", "");
+        if (id) openReader(id);
+    }
+}
+window.addEventListener("hashchange", checkHashOnLoad);
+</script>
 </body>
 </html>
