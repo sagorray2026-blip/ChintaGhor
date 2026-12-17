@@ -178,14 +178,14 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:32px 20px;marg
 </div>
 <footer><p id="footerText">&copy; ২০২৬ ChintaGhor (চিন্তাঘর)। সর্বস্বত্ব সংরক্ষিত।</p></footer>
 
-  <script type="module">
+<script type="module">
 import { initializeApp } from "https://gstatic.com";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy } from "https://gstatic.com";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCM3Ya_L0Zf1KqlMYFbSVbVQwC1h8Vuu1M",
-  authDomain: "chintaghor-e099c.firebaseapp.com",
+  authDomain: "firebaseapp.com",
   projectId: "chintaghor-e099c",
   storageBucket: "chintaghor-e099c.firebasestorage.app",
   messagingSenderId: "347135312020",
@@ -197,13 +197,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-let isAdmin = false;
-let currentCategory = "all";
-let currentPostId = null;
-let allPosts = [];
-let allComments = [];
-let newPostImageBase64 = "";
-
+let isAdmin = false, currentCategory = "all", currentPostId = null, allPosts = [], allComments = [], newPostImageBase64 = "";
 const defaultAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100'><rect width='100' height='100' fill='%230f766e'/><text x='50' y='62' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'>চ</text></svg>";
 let profile = { name: "অ্যাডমিন (ChintaGhor)", bio: "নীরব ভাবনা ও জীবনবোধ নিয়ে লেখালেখি করি।", photo: defaultAvatar };
 
@@ -221,19 +215,13 @@ function applyProfileUI() {
 applyProfileUI();
 
 onSnapshot(doc(db, "settings", "profile"), (snap) => {
-    if (snap.exists()) {
-        profile = Object.assign(profile, snap.data());
-        applyProfileUI();
-        drawPosts();
-    }
+    if (snap.exists()) { profile = Object.assign(profile, snap.data()); applyProfileUI(); drawPosts(); }
 });
 
 onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
     allPosts = [];
     snap.forEach((d) => allPosts.push({ id: d.id, ...d.data() }));
-    renderCategoryButtons();
-    drawPosts();
-    checkHashOnLoad();
+    renderCategoryButtons(); drawPosts(); checkHashOnLoad();
 });
 
 onSnapshot(query(collection(db, "comments"), orderBy("createdAt", "desc")), (snap) => {
@@ -247,12 +235,10 @@ onAuthStateChanged(auth, (user) => {
     const btn = document.getElementById("adminBtn");
     if (isAdmin) {
         document.getElementById("loginBox").style.display = "none";
-        btn.classList.add("admin-active");
-        btn.textContent = "✅ ড্যাশবোর্ড";
+        btn.classList.add("admin-active"); btn.textContent = "✅ ড্যাশবোর্ড";
     } else {
         document.getElementById("adminPanel").style.display = "none";
-        btn.classList.remove("admin-active");
-        btn.textContent = "🔐 অ্যাডমিন";
+        btn.classList.remove("admin-active"); btn.textContent = "🔐 অ্যাডমিন";
     }
     drawPosts();
     if (currentPostId) renderComments();
@@ -268,9 +254,7 @@ document.getElementById("adminBtn").onclick = () => {
     }
 };
 
-document.getElementById("closeLoginBtn").onclick = () => {
-    document.getElementById("loginBox").style.display = "none";
-};
+document.getElementById("closeLoginBtn").onclick = () => document.getElementById("loginBox").style.display = "none";
 
 document.getElementById("doLoginBtn").onclick = async () => {
     const email = document.getElementById("adminEmail").value.trim();
@@ -282,9 +266,7 @@ document.getElementById("doLoginBtn").onclick = async () => {
         await signInWithEmailAndPassword(auth, email, pass);
         msg.textContent = "";
         document.getElementById("adminPanel").style.display = "block";
-    } catch (e) {
-        msg.textContent = "ভুল ইমেইল বা পাসওয়ার্ড!";
-    }
+    } catch (e) { msg.textContent = "ভুল ইমেইল বা পাসওয়ার্ড!"; }
 };
 
 document.getElementById("doLogoutBtn").onclick = () => signOut(auth);
@@ -307,17 +289,12 @@ function compressImage(file, maxW, callback) {
 }
 
 document.getElementById("adminPhotoFile").onchange = (e) => {
-    if (e.target.files[0]) {
-        compressImage(e.target.files[0], 250, (dataUrl) => {
-            profile.photo = dataUrl;
-            document.getElementById("adminPreviewImg").src = dataUrl;
-        });
-    }
+    if (e.target.files[0]) compressImage(e.target.files[0], 250, (u) => { profile.photo = u; document.getElementById("adminPreviewImg").src = u; });
 };
 
 document.getElementById("adminPhotoUrlInput").oninput = (e) => {
-    const url = e.target.value.trim();
-    if (url) { profile.photo = url; document.getElementById("adminPreviewImg").src = url; }
+    const u = e.target.value.trim();
+    if (u) { profile.photo = u; document.getElementById("adminPreviewImg").src = u; }
 };
 
 document.getElementById("saveProfileBtn").onclick = async () => {
@@ -328,25 +305,21 @@ document.getElementById("saveProfileBtn").onclick = async () => {
     try {
         await setDoc(doc(db, "settings", "profile"), profile);
         alert("✅ আপনার নাম ও ছবি সরাসরি লাইভ হয়েছে!");
-    } catch (e) {
-        alert("ত্রুটি: " + e.message);
-    }
+    } catch (e) { alert("ত্রুটি: " + e.message); }
 };
 
 document.getElementById("postPhotoFile").onchange = (e) => {
-    if (e.target.files[0]) {
-        compressImage(e.target.files[0], 800, (dataUrl) => {
-            newPostImageBase64 = dataUrl;
-            const prev = document.getElementById("postPhotoPreview");
-            prev.src = dataUrl; prev.style.display = "block";
-        });
-    }
+    if (e.target.files[0]) compressImage(e.target.files[0], 800, (u) => {
+        newPostImageBase64 = u;
+        const prev = document.getElementById("postPhotoPreview");
+        prev.src = u; prev.style.display = "block";
+    });
 };
 
 document.getElementById("postPhotoUrlInput").oninput = (e) => {
-    const url = e.target.value.trim();
+    const u = e.target.value.trim();
     const prev = document.getElementById("postPhotoPreview");
-    if (url) { newPostImageBase64 = url; prev.src = url; prev.style.display = "block"; }
+    if (u) { newPostImageBase64 = u; prev.src = u; prev.style.display = "block"; }
     else { newPostImageBase64 = ""; prev.style.display = "none"; }
 };
 
@@ -391,11 +364,8 @@ document.getElementById("publishPostBtn").onclick = async () => {
         document.getElementById("postPhotoPreview").style.display = "none";
         newPostImageBase64 = "";
         alert("🚀 লেখাটি সফলভাবে লাইভ হয়েছে!");
-    } catch (e) {
-        alert("পাবলিশ ব্যর্থ হয়েছে: " + e.message);
-    } finally {
-        btn.disabled = false; btn.textContent = "🚀 সরাসরি লাইভ পাবলিশ করুন";
-    }
+    } catch (e) { alert("পাবলিশ ব্যর্থ হয়েছে: " + e.message); }
+    finally { btn.disabled = false; btn.textContent = "🚀 সরাসরি লাইভ পাবলিশ করুন"; }
 };
 
 window.deletePost = async (id) => {
