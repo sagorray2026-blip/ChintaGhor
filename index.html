@@ -57,7 +57,7 @@
         .nav-container {
             max-width: 1120px;
             margin: 0 auto;
-            padding: 14px 20px;
+            padding: 12px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -65,12 +65,27 @@
             flex-wrap: wrap;
         }
 
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .nav-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            display: none;
+        }
+
         .logo {
-            font-size: 26px;
+            font-size: 25px;
             font-weight: 800;
             color: var(--primary);
             text-decoration: none;
-            cursor: pointer;
         }
 
         .logo span {
@@ -80,26 +95,8 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 16px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 600;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        nav a:hover, nav a.active {
-            color: var(--accent);
         }
 
         .btn-pill {
@@ -162,6 +159,15 @@
             gap: 10px;
         }
 
+        .admin-section-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 16px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed var(--border);
+        }
+
         .admin-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -173,6 +179,7 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
+            margin-bottom: 12px;
         }
 
         .admin-field label {
@@ -181,13 +188,29 @@
             color: var(--primary);
         }
 
-        .admin-field input, .admin-field select, .admin-field textarea {
+        .admin-field input, .admin-field textarea {
             padding: 10px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
             background: var(--bg);
             color: var(--text);
             font-size: 15px;
+        }
+
+        .profile-preview-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .profile-preview-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            background: var(--bg);
         }
 
         .admin-actions {
@@ -224,18 +247,38 @@
             background: var(--hero-grad);
             color: #ffffff;
             text-align: center;
-            padding: 60px 20px;
-            margin-top: 20px;
+            padding: 56px 20px;
+            margin-top: 16px;
+        }
+
+        .hero-author-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hero-author-badge img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid #ffffff;
         }
 
         .hero h1 {
-            font-size: 38px;
+            font-size: 36px;
             margin-bottom: 10px;
             font-weight: 800;
         }
 
         .hero p {
-            font-size: 18px;
+            font-size: 17px;
             opacity: 0.92;
             max-width: 620px;
             margin: 0 auto 24px;
@@ -263,7 +306,7 @@
         /* Container */
         .container {
             max-width: 1120px;
-            margin: 40px auto;
+            margin: 36px auto;
             padding: 0 20px;
         }
 
@@ -318,6 +361,11 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
         }
 
         .card-body {
@@ -351,6 +399,11 @@
             color: var(--primary);
             margin-bottom: 10px;
             line-height: 1.4;
+            cursor: pointer;
+        }
+
+        .card h2:hover {
+            color: var(--accent);
         }
 
         .card p {
@@ -364,8 +417,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 14px;
+            font-size: 13px;
             color: var(--muted);
+        }
+
+        .card-author-mini {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-author-mini img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
         }
 
         .read-btn {
@@ -410,6 +476,13 @@
             margin: 12px 0 8px;
         }
 
+        .reader-caption {
+            font-size: 16px;
+            color: var(--muted);
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
         .reader-meta {
             font-size: 14px;
             color: var(--muted);
@@ -421,7 +494,28 @@
         .reader-body {
             font-size: 18px;
             white-space: pre-line;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
+        }
+
+        /* Author Bio Card inside Reader */
+        .author-bio-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
+        }
+
+        .author-bio-box img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            flex-shrink: 0;
         }
 
         /* Share Bar */
@@ -437,7 +531,7 @@
         }
 
         .share-btn {
-            padding: 6px 14px;
+            padding: 7px 14px;
             border-radius: 6px;
             font-size: 13px;
             font-weight: 700;
@@ -492,7 +586,8 @@
 
         @media (max-width: 720px) {
             .admin-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 30px; }
+            .hero h1 { font-size: 28px; }
+            .reader-card { padding: 20px; }
         }
     </style>
 </head>
@@ -500,16 +595,12 @@
 
     <header>
         <div class="nav-container">
-            <a class="logo" onclick="goHome()">Chinta<span>Ghor</span></a>
+            <div class="brand-wrap" onclick="goHome()">
+                <img id="navAvatar" class="nav-avatar" src="" alt="Admin">
+                <span class="logo">Chinta<span>Ghor</span></span>
+            </div>
             <div class="nav-right">
-                <nav>
-                    <ul>
-                        <li><a class="active" onclick="filterByCat('all', this)">হোম</a></li>
-                        <li><a onclick="filterByCat('জীবনবোধ', this)">জীবনবোধ</a></li>
-                        <li><a onclick="filterByCat('প্রবন্ধ', this)">প্রবন্ধ</a></li>
-                        <li><a onclick="filterByCat('গল্প', this)">গল্প</a></li>
-                    </ul>
-                </nav>
+                <button type="button" class="btn-pill" onclick="goHome()">🏠 হোম</button>
                 <button type="button" class="btn-pill" id="themeToggle" onclick="toggleDarkMode()">🌙 ডার্ক</button>
                 <button type="button" class="btn-pill" id="adminBtn" onclick="toggleAdminBox()">🔐 অ্যাডমিন</button>
             </div>
@@ -523,11 +614,11 @@
                 <h3 style="color:var(--primary);">🔐 অ্যাডমিন লগ-ইন</h3>
                 <button type="button" class="btn-secondary" style="padding:4px 10px;" onclick="toggleAdminBox()">✕</button>
             </div>
-            <div class="admin-field" style="margin-bottom:12px;">
+            <div class="admin-field">
                 <label>ইউজারনেম</label>
                 <input type="text" id="adminUser" value="admin">
             </div>
-            <div class="admin-field" style="margin-bottom:14px;">
+            <div class="admin-field">
                 <label>পাসওয়ার্ড</label>
                 <input type="password" id="adminPass" placeholder="পাসওয়ার্ড লিখুন">
             </div>
@@ -541,34 +632,73 @@
     <section class="admin-panel" id="adminPanel">
         <div class="admin-box">
             <div class="admin-header">
-                <h3>✍️ নতুন লেখা প্রকাশ করুন (অ্যাডমিন ড্যাশবোর্ড)</h3>
+                <h3>⚙️ অ্যাডমিন ড্যাশবোর্ড</h3>
                 <button type="button" class="btn-secondary" onclick="doAdminLogout()">লগ-আউট</button>
             </div>
+
+            <!-- Admin Profile Settings -->
+            <div class="admin-section-title">👤 লেখক / অ্যাডমিন প্রোফাইল (নাম ও ছবি)</div>
+            <div class="profile-preview-row">
+                <img id="adminPreviewImg" class="profile-preview-img" src="" alt="Preview">
+                <div>
+                    <p style="font-size:13px; color:var(--muted);">আপনার ছবি ও নাম এখানে সেট করলে পুরো ওয়েবসাইটে দেখাবে।</p>
+                </div>
+            </div>
+            <div class="admin-grid">
+                <div class="admin-field">
+                    <label>আপনার নাম (লেখক হিসেবে দেখাবে)</label>
+                    <input type="text" id="adminNameInput" placeholder="যেমন: সাগর রায়">
+                </div>
+                <div class="admin-field">
+                    <label>ছবি আপলোড করুন (গ্যালারি/কম্পিউটার থেকে)</label>
+                    <input type="file" id="adminPhotoFile" accept="image/*" onchange="handlePhotoUpload(event)">
+                </div>
+            </div>
+            <div class="admin-grid">
+                <div class="admin-field">
+                    <label>অথবা ছবির সরাসরি লিংক (Image URL)</label>
+                    <input type="text" id="adminPhotoUrlInput" placeholder="https://..." oninput="updatePhotoFromUrl()">
+                </div>
+                <div class="admin-field">
+                    <label>সংক্ষিপ্ত পরিচয় (Bio)</label>
+                    <input type="text" id="adminBioInput" placeholder="যেমন: লেখক, চিন্তক ও ব্লগার">
+                </div>
+            </div>
+            <button type="button" class="btn-secondary" onclick="saveAdminProfile()">✅ প্রোফাইল সেভ করুন</button>
+
+            <!-- New Post Form -->
+            <div class="admin-section-title" style="margin-top:24px;">✍️ নতুন লেখা প্রকাশ করুন</div>
             <div class="admin-grid">
                 <div class="admin-field">
                     <label>লেখার শিরোনাম</label>
                     <input type="text" id="postTitleInput" placeholder="যেমন: নীরবতার সৌন্দর্য">
                 </div>
                 <div class="admin-field">
-                    <label>ক্যাটাগরি</label>
-                    <select id="postCategoryInput">
-                        <option value="জীবনবোধ">জীবনবোধ</option>
-                        <option value="প্রবন্ধ">প্রবন্ধ</option>
-                        <option value="গল্প">গল্প</option>
-                        <option value="প্রযুক্তি ও ভাবনা">প্রযুক্তি ও ভাবনা</option>
-                    </select>
+                    <label>ক্যাটাগরি (নিজের ইচ্ছামতো লিখুন বা বাছাই করুন)</label>
+                    <input type="text" id="postCategoryInput" list="categorySuggestions" placeholder="যেমন: জীবনবোধ, গল্প, কবিতা, ভ্রমণ...">
+                    <datalist id="categorySuggestions">
+                        <option value="জীবনবোধ">
+                        <option value="প্রবন্ধ">
+                        <option value="গল্প">
+                        <option value="কবিতা">
+                        <option value="প্রযুক্তি ও ভাবনা">
+                    </datalist>
                 </div>
             </div>
             <div class="admin-field">
+                <label>সংক্ষিপ্ত ক্যাপশন (হোমপেজ কার্ডে দেখাবে)</label>
+                <input type="text" id="postCaptionInput" placeholder="লেখাটির মূল ভাব নিয়ে ১-২ লাইনের আকর্ষণীয় ক্যাপশন লিখুন...">
+            </div>
+            <div class="admin-field">
                 <label>সম্পূর্ণ লেখা</label>
-                <textarea id="postContentInput" rows="6" placeholder="এখানে আপনার ব্লগ বা গল্পটি লিখুন..."></textarea>
+                <textarea id="postContentInput" rows="6" placeholder="এখানে আপনার সম্পূর্ণ লেখাটি লিখুন..."></textarea>
             </div>
             <div class="admin-actions">
                 <button type="button" class="btn-primary" onclick="addNewPost()">পাবলিশ করুন</button>
                 <button type="button" class="btn-secondary" onclick="downloadUpdatedSite()">⬇️ আপডেটেড index.html ডাউনলোড</button>
             </div>
             <p style="font-size:13px; color:var(--muted); margin-top:10px;">
-                * নোট: লেখা পাবলিশ করার পর <strong>"⬇️ আপডেটেড index.html ডাউনলোড"</strong> বাটনে ক্লিক করে নতুন ফাইলটি Vercel-এ আপলোড করলে সব ভিজিটর লেখাটি দেখতে পাবেন।
+                * নোট: প্রোফাইল বা নতুন লেখা সেভ করার পর <strong>"⬇️ আপডেটেড index.html ডাউনলোড"</strong> বাটনে ক্লিক করে ফাইলটি GitHub/Vercel-এ আপলোড করলে সব ভিজিটর তা দেখতে পাবেন।
             </p>
         </div>
     </section>
@@ -580,15 +710,27 @@
             <br>
             <span class="tag" id="readerCat"></span>
             <h2 id="readerTitle"></h2>
+            <div class="reader-caption" id="readerCaption"></div>
             <div class="reader-meta" id="readerMeta"></div>
             <div class="reader-body" id="readerBody"></div>
+
+            <!-- Author Bio Card -->
+            <div class="author-bio-box">
+                <img id="readerAuthorImg" src="" alt="Author">
+                <div>
+                    <div style="font-size:12px; color:var(--accent); font-weight:700;">লেখক পরিচিতি</div>
+                    <h4 id="readerAuthorName" style="color:var(--primary); font-size:17px;"></h4>
+                    <p id="readerAuthorBio" style="font-size:14px; color:var(--muted);"></p>
+                </div>
+            </div>
 
             <!-- Social Share Buttons -->
             <div class="share-bar">
                 <span style="font-size:14px; font-weight:700; color:var(--muted);">শেয়ার করুন:</span>
-                <button type="button" class="share-btn" onclick="shareWhatsApp()">WhatsApp</button>
                 <button type="button" class="share-btn" onclick="shareFacebook()">Facebook</button>
-                <button type="button" class="share-btn" id="copyLinkBtn" onclick="copyPostLink()">🔗 লিংক কপি করুন</button>
+                <button type="button" class="share-btn" onclick="shareWhatsApp()">WhatsApp</button>
+                <button type="button" class="share-btn" onclick="shareTwitter()">X (Twitter)</button>
+                <button type="button" class="share-btn" id="copyLinkBtn" onclick="copyPostLink()">🔗 আলাদা লিংক কপি করুন</button>
             </div>
 
             <div class="comment-section">
@@ -606,22 +748,20 @@
     <!-- Main Home View -->
     <div id="homeView">
         <section class="hero">
+            <div class="hero-author-badge" id="heroAuthorBadge">
+                <img id="heroAuthorImg" src="" alt="Admin">
+                <span id="heroAuthorText">সম্পাদনায়: অ্যাডমিন</span>
+            </div>
             <h1>চিন্তাঘর (ChintaGhor)</h1>
             <p>নীরব ভাবনা, জীবনদর্শন, গল্প এবং সমসাময়িক লেখার একটি শান্ত ঠিকানা।</p>
             <div class="search-box">
-                <input type="text" id="searchInput" placeholder="লেখার শিরোনাম বা বিষয় খুঁজুন..." oninput="drawPosts()">
+                <input type="text" id="searchInput" placeholder="লেখার শিরোনাম, ক্যাপশন বা ক্যাটাগরি খুঁজুন..." oninput="drawPosts()">
             </div>
         </section>
 
         <main class="container">
             <div class="toolbar">
-                <div class="filters" id="filterButtons">
-                    <button type="button" class="filter-btn active" onclick="filterByCat('all', this)">সব লেখা</button>
-                    <button type="button" class="filter-btn" onclick="filterByCat('জীবনবোধ', this)">জীবনবোধ</button>
-                    <button type="button" class="filter-btn" onclick="filterByCat('প্রবন্ধ', this)">প্রবন্ধ</button>
-                    <button type="button" class="filter-btn" onclick="filterByCat('গল্প', this)">গল্প</button>
-                    <button type="button" class="filter-btn" onclick="filterByCat('প্রযুক্তি ও ভাবনা', this)">প্রযুক্তি ও ভাবনা</button>
-                </div>
+                <div class="filters" id="filterButtons"></div>
                 <div class="post-count" id="postCount"></div>
             </div>
 
@@ -630,37 +770,34 @@
     </div>
 
     <footer>
-        <p>&copy; ২০২৬ ChintaGhor (চিন্তাঘর)। সর্বস্বত্ব সংরক্ষিত।</p>
+        <p id="footerText">&copy; ২০২৬ ChintaGhor (চিন্তাঘর)। সর্বস্বত্ব সংরক্ষিত।</p>
     </footer>
 
-    <script id="postsDataScript">
+    <script id="siteDataScript">
+        var siteProfile = {
+            name: "অ্যাডমিন (ChintaGhor)",
+            bio: "নীরব ভাবনা ও জীবনবোধ নিয়ে লেখালেখি করি।",
+            photo: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f766e'/><text x='50' y='62' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'>চ</text></svg>"
+        };
+
         var defaultPosts = [
             {
-                id: 1,
+                id: 101,
                 title: "চুপ থাকাটাও এক ধরনের শিল্প",
                 category: "জীবনবোধ",
+                caption: "সব কথার উত্তর দিতে নেই। কখনো কখনো নীরবতাই সবচেয়ে বড় জবাব হয়ে দাঁড়ায়...",
                 readTime: "৩ মিনিট পাঠ",
                 date: "১১ ডিসেম্বর, ২০২৬",
-                excerpt: "সব কথার উত্তর দিতে নেই। কখনো কখনো নীরবতাই সবচেয়ে বড় জবাব হয়ে দাঁড়ায়...",
                 content: "সব কথার উত্তর দিতে নেই। জীবনের প্রতিটি পরিস্থিতিতে তর্কে জড়ানো বা নিজেকে প্রমাণ করার চেষ্টা মানুষকে মানসিকভাবে ক্লান্ত করে তোলে।\n\nকখনো কখনো নীরবতাই সবচেয়ে বড় জবাব হয়ে দাঁড়ায়। নীরবতা আমাদের নিজের ভেতরের চিন্তাগুলোকে গুছিয়ে নিতে সাহায্য করে এবং অপ্রয়োজনীয় সংঘাত থেকে দূরে রাখে।"
             },
             {
-                id: 2,
+                id: 102,
                 title: "বই পড়ার অভ্যাস কেন আমাদের ভাবনা বদলে দেয়?",
                 category: "প্রবন্ধ",
+                caption: "একটি ভালো বই কেবল তথ্য দেয় না, বরং পৃথিবীকে দেখার নতুন একটি জানালা খুলে দেয়...",
                 readTime: "৪ মিনিট পাঠ",
                 date: "০৮ ডিসেম্বর, ২০২৬",
-                excerpt: "একটি ভালো বই কেবল তথ্য দেয় না, বরং পৃথিবীকে দেখার নতুন একটি জানালা খুলে দেয়...",
                 content: "একটি ভালো বই কেবল তথ্য দেয় না, বরং পৃথিবীকে দেখার নতুন একটি জানালা খুলে দেয়।\n\nডিজিটাল যুগে আমাদের মনোযোগের স্থায়িত্ব কমে যাচ্ছে। নিয়মিত বই পড়ার অভ্যাস মস্তিষ্ককে গভীরভাবে চিন্তা করতে শেখায় এবং কল্পনাশক্তি বৃদ্ধি করে।"
-            },
-            {
-                id: 3,
-                title: "বৃষ্টিভেজা বিকেলের শেষ ট্রেন",
-                category: "গল্প",
-                readTime: "৫ মিনিট পাঠ",
-                date: "০২ ডিসেম্বর, ২০২৬",
-                excerpt: "স্টেশনের প্ল্যাটফর্মে দাঁড়িয়ে থাকা মানুষগুলোর প্রত্যেকের আলাদা আলাদা গল্প থাকে...",
-                content: "স্টেশনের প্ল্যাটফর্মে দাঁড়িয়ে থাকা মানুষগুলোর প্রত্যেকের আলাদা আলাদা গল্প থাকে।\n\nআকাশে তখন কালো মেঘ জমেছে। হাতের চায়ের কাপটা ঠান্ডা হয়ে আসছে, তবুও ট্রেনের হুইসেলের অপেক্ষায় চোখ আটকে আছে দূরের রেললাইনে।"
             }
         ];
     </script>
@@ -670,19 +807,91 @@
         var currentCategory = "all";
         var currentPostId = null;
         var posts = defaultPosts.slice();
+        var profile = Object.assign({}, siteProfile);
 
+        // Load saved data from browser if available
         try {
-            var saved = localStorage.getItem("chintaghor_posts_v2");
-            if (saved) {
-                var parsed = JSON.parse(saved);
+            var savedPosts = localStorage.getItem("chintaghor_posts_v3");
+            if (savedPosts) {
+                var parsed = JSON.parse(savedPosts);
                 if (Array.isArray(parsed) && parsed.length > 0) posts = parsed;
+            }
+            var savedProfile = localStorage.getItem("chintaghor_profile_v3");
+            if (savedProfile) {
+                profile = Object.assign(profile, JSON.parse(savedProfile));
             }
         } catch (e) {}
 
-        function savePostsLocal() {
+        function saveLocalData() {
             try {
-                localStorage.setItem("chintaghor_posts_v2", JSON.stringify(posts));
+                localStorage.setItem("chintaghor_posts_v3", JSON.stringify(posts));
+                localStorage.setItem("chintaghor_profile_v3", JSON.stringify(profile));
             } catch (e) {}
+        }
+
+        function applyProfileUI() {
+            var navImg = document.getElementById("navAvatar");
+            var heroImg = document.getElementById("heroAuthorImg");
+            var heroText = document.getElementById("heroAuthorText");
+            var previewImg = document.getElementById("adminPreviewImg");
+
+            if (profile.photo) {
+                navImg.src = profile.photo;
+                navImg.style.display = "block";
+                heroImg.src = profile.photo;
+                previewImg.src = profile.photo;
+            }
+            heroText.textContent = "সম্পাদনায়: " + profile.name;
+            document.getElementById("footerText").innerHTML = "&copy; ২০২৬ ChintaGhor (চিন্তাঘর) • " + profile.name + " কর্তৃক সর্বস্বত্ব সংরক্ষিত।";
+
+            document.getElementById("adminNameInput").value = profile.name;
+            document.getElementById("adminBioInput").value = profile.bio;
+            if (!profile.photo.startsWith("data:")) {
+                document.getElementById("adminPhotoUrlInput").value = profile.photo;
+            }
+        }
+
+        function handlePhotoUpload(event) {
+            var file = event.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var img = new Image();
+                img.onload = function() {
+                    var canvas = document.createElement("canvas");
+                    var maxSize = 250;
+                    var w = img.width, h = img.height;
+                    if (w > h) { if (w > maxSize) { h *= maxSize / w; w = maxSize; } }
+                    else { if (h > maxSize) { w *= maxSize / h; h = maxSize; } }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                    profile.photo = canvas.toDataURL("image/jpeg", 0.85);
+                    document.getElementById("adminPreviewImg").src = profile.photo;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updatePhotoFromUrl() {
+            var url = document.getElementById("adminPhotoUrlInput").value.trim();
+            if (url) {
+                profile.photo = url;
+                document.getElementById("adminPreviewImg").src = url;
+            }
+        }
+
+        function saveAdminProfile() {
+            var newName = document.getElementById("adminNameInput").value.trim();
+            var newBio = document.getElementById("adminBioInput").value.trim();
+            if (newName) profile.name = newName;
+            if (newBio) profile.bio = newBio;
+
+            saveLocalData();
+            applyProfileUI();
+            drawPosts();
+            alert("আপনার নাম ও ছবি সেভ হয়েছে! সবার জন্য লাইভ করতে 'আপডেটেড index.html ডাউনলোড' বাটনে চাপুন।");
         }
 
         function getBanglaDate() {
@@ -692,18 +901,38 @@
                 return String(num).replace(/\d/g, function(d) { return bnDigits[d]; });
             };
             var d = new Date();
-            var day = toBn(d.getDate());
-            var month = months[d.getMonth()];
-            var year = toBn(d.getFullYear());
-            return day + " " + month + ", " + year;
+            return toBn(d.getDate()) + " " + months[d.getMonth()] + ", " + toBn(d.getFullYear());
         }
 
         function estimateReadTime(text) {
             var bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
             var words = text.trim().split(/\s+/).length;
             var mins = Math.max(1, Math.ceil(words / 180));
-            var bnMins = String(mins).replace(/\d/g, function(d) { return bnDigits[d]; });
-            return bnMins + " মিনিট পাঠ";
+            return String(mins).replace(/\d/g, function(d) { return bnDigits[d]; }) + " মিনিট পাঠ";
+        }
+
+        function renderCategoryButtons() {
+            var container = document.getElementById("filterButtons");
+            var categories = ["all"];
+            posts.forEach(function(p) {
+                if (p.category && categories.indexOf(p.category) === -1) {
+                    categories.push(p.category);
+                }
+            });
+
+            container.innerHTML = "";
+            categories.forEach(function(cat) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "filter-btn" + (currentCategory === cat ? " active" : "");
+                btn.textContent = (cat === "all") ? "সব লেখা" : cat;
+                btn.onclick = function() {
+                    currentCategory = cat;
+                    renderCategoryButtons();
+                    drawPosts();
+                };
+                container.appendChild(btn);
+            });
         }
 
         function drawPosts() {
@@ -713,7 +942,10 @@
 
             var filtered = posts.filter(function(p) {
                 var matchCat = (currentCategory === "all" || p.category === currentCategory);
-                var matchSearch = p.title.toLowerCase().includes(searchText) || p.content.toLowerCase().includes(searchText);
+                var cap = p.caption || p.excerpt || "";
+                var matchSearch = p.title.toLowerCase().includes(searchText) ||
+                                  cap.toLowerCase().includes(searchText) ||
+                                  p.category.toLowerCase().includes(searchText);
                 return matchCat && matchSearch;
             });
 
@@ -728,7 +960,7 @@
             filtered.forEach(function(post) {
                 var card = document.createElement("article");
                 card.className = "card";
-
+                var captionText = post.caption || post.excerpt || "";
                 var deleteHtml = isAdmin ? '<button type="button" class="delete-btn" onclick="deletePost(' + post.id + ')">মুছুন</button>' : '';
 
                 card.innerHTML =
@@ -737,11 +969,14 @@
                             '<span class="tag">' + post.category + '</span>' +
                             '<span class="read-time">' + post.readTime + '</span>' +
                         '</div>' +
-                        '<h2>' + post.title + '</h2>' +
-                        '<p>' + post.excerpt + '</p>' +
+                        '<h2 onclick="openReader(' + post.id + ')">' + post.title + '</h2>' +
+                        '<p>' + captionText + '</p>' +
                     '</div>' +
                     '<div class="card-footer">' +
-                        '<span>' + post.date + '</span>' +
+                        '<div class="card-author-mini">' +
+                            '<img src="' + profile.photo + '" alt="">' +
+                            '<span>' + profile.name + ' • ' + post.date + '</span>' +
+                        '</div>' +
                         '<div>' +
                             '<button type="button" class="read-btn" onclick="openReader(' + post.id + ')">পড়ুন &rarr;</button>' +
                             deleteHtml +
@@ -751,22 +986,18 @@
             });
         }
 
-        function filterByCat(cat, el) {
-            currentCategory = cat;
-            closeReader();
-            document.querySelectorAll(".filter-btn, nav a").forEach(function(btn) {
-                btn.classList.remove("active");
-            });
-            if (el) el.classList.add("active");
-            drawPosts();
-        }
-
         function goHome() {
             currentCategory = "all";
             document.getElementById("searchInput").value = "";
             closeReader();
+            renderCategoryButtons();
             drawPosts();
             window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function getPostUrl(id) {
+            var baseUrl = window.location.href.split("#")[0];
+            return baseUrl + "#post-" + id;
         }
 
         function openReader(id) {
@@ -774,13 +1005,25 @@
             if (!post) return;
 
             currentPostId = id;
+            // Update browser URL hash so each post has a unique shareable link
+            try {
+                history.replaceState(null, "", "#post-" + id);
+            } catch (e) {
+                window.location.hash = "post-" + id;
+            }
+
             document.getElementById("homeView").style.display = "none";
             document.getElementById("readerBox").style.display = "block";
 
             document.getElementById("readerCat").textContent = post.category;
             document.getElementById("readerTitle").textContent = post.title;
-            document.getElementById("readerMeta").textContent = "প্রকাশিত: " + post.date + " • " + post.readTime;
+            document.getElementById("readerCaption").textContent = post.caption || "";
+            document.getElementById("readerMeta").textContent = "লিখেছেন: " + profile.name + " • " + post.date + " • " + post.readTime;
             document.getElementById("readerBody").textContent = post.content;
+
+            document.getElementById("readerAuthorImg").src = profile.photo;
+            document.getElementById("readerAuthorName").textContent = profile.name;
+            document.getElementById("readerAuthorBio").textContent = profile.bio;
 
             renderComments();
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -788,29 +1031,42 @@
 
         function closeReader() {
             currentPostId = null;
+            try {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
+            } catch (e) {}
             document.getElementById("readerBox").style.display = "none";
             document.getElementById("homeView").style.display = "block";
         }
 
-        // Social Share Functions
+        // Social Share Functions with Unique Post URL
+        function shareFacebook() {
+            var url = getPostUrl(currentPostId);
+            window.open("https://facebook.com" + encodeURIComponent(url), "_blank");
+        }
+
         function shareWhatsApp() {
             var post = posts.find(function(p) { return p.id === currentPostId; });
             if (!post) return;
-            var text = post.title + " - পড়ুন চিন্তাঘর ব্লগে: " + window.location.href;
+            var url = getPostUrl(currentPostId);
+            var text = post.title + "\n" + (post.caption || "") + "\nপড়ুন এখানে: " + url;
             window.open("https://whatsapp.com" + encodeURIComponent(text), "_blank");
         }
 
-        function shareFacebook() {
-            window.open("https://facebook.com" + encodeURIComponent(window.location.href), "_blank");
+        function shareTwitter() {
+            var post = posts.find(function(p) { return p.id === currentPostId; });
+            if (!post) return;
+            var url = getPostUrl(currentPostId);
+            window.open("https://twitter.com" + encodeURIComponent(post.title) + "&url=" + encodeURIComponent(url), "_blank");
         }
 
         function copyPostLink() {
-            navigator.clipboard.writeText(window.location.href).then(function() {
+            var url = getPostUrl(currentPostId);
+            navigator.clipboard.writeText(url).then(function() {
                 var btn = document.getElementById("copyLinkBtn");
-                btn.textContent = "✅ কপি হয়েছে!";
+                btn.textContent = "✅ লিংক কপি হয়েছে!";
                 setTimeout(function() {
-                    btn.textContent = "🔗 লিংক কপি করুন";
-                }, 2000);
+                    btn.textContent = "🔗 আলাদা লিংক কপি করুন";
+                }, 2200);
             });
         }
 
@@ -916,7 +1172,8 @@
 
         function addNewPost() {
             var title = document.getElementById("postTitleInput").value.trim();
-            var category = document.getElementById("postCategoryInput").value;
+            var category = document.getElementById("postCategoryInput").value.trim() || "সাধারণ";
+            var caption = document.getElementById("postCaptionInput").value.trim();
             var content = document.getElementById("postContentInput").value.trim();
 
             if (!title || !content) {
@@ -924,39 +1181,48 @@
                 return;
             }
 
-            var excerpt = content.length > 110 ? content.substring(0, 110) + "..." : content;
+            if (!caption) {
+                caption = content.length > 115 ? content.substring(0, 115) + "..." : content;
+            }
 
             var newPost = {
                 id: Date.now(),
                 title: title,
                 category: category,
+                caption: caption,
                 readTime: estimateReadTime(content),
                 date: getBanglaDate(),
-                excerpt: excerpt,
                 content: content
             };
 
             posts.unshift(newPost);
-            savePostsLocal();
+            saveLocalData();
 
             document.getElementById("postTitleInput").value = "";
+            document.getElementById("postCategoryInput").value = "";
+            document.getElementById("postCaptionInput").value = "";
             document.getElementById("postContentInput").value = "";
+
+            renderCategoryButtons();
             drawPosts();
-            alert("লেখাটি সফলভাবে প্রকাশিত হয়েছে! সবার জন্য লাইভ করতে নিচের 'আপডেটেড index.html ডাউনলোড' বাটনে চাপুন।");
+            alert("লেখাটি প্রকাশিত হয়েছে! সবার জন্য লাইভ করতে '⬇️ আপডেটেড index.html ডাউনলোড' বাটনে চাপুন।");
         }
 
         function deletePost(id) {
             if (!confirm("আপনি কি নিশ্চিতভাবে এই লেখাটি মুছে ফেলতে চান?")) return;
             posts = posts.filter(function(p) { return p.id !== id; });
-            savePostsLocal();
+            saveLocalData();
+            renderCategoryButtons();
             drawPosts();
         }
 
         function downloadUpdatedSite() {
             var docClone = document.documentElement.cloneNode(true);
-            var dataScript = docClone.querySelector("#postsDataScript");
+            var dataScript = docClone.querySelector("#siteDataScript");
             if (dataScript) {
-                dataScript.textContent = "\n        var defaultPosts = " + JSON.stringify(posts, null, 4) + ";\n    ";
+                dataScript.textContent =
+                    "\n        var siteProfile = " + JSON.stringify(profile, null, 4) + ";\n\n" +
+                    "        var defaultPosts = " + JSON.stringify(posts, null, 4) + ";\n    ";
             }
             var adminPanel = docClone.querySelector("#adminPanel");
             if (adminPanel) adminPanel.style.display = "none";
@@ -976,8 +1242,21 @@
             a.click();
         }
 
-        // Initial render
+        // Open direct post if URL contains #post-ID
+        function checkHashOnLoad() {
+            var hash = window.location.hash;
+            if (hash && hash.startsWith("#post-")) {
+                var id = Number(hash.replace("#post-", ""));
+                if (id) openReader(id);
+            }
+        }
+
+        // Initialize
+        applyProfileUI();
+        renderCategoryButtons();
         drawPosts();
+        checkHashOnLoad();
+        window.addEventListener("hashchange", checkHashOnLoad);
     </script>
 </body>
 </html>
