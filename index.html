@@ -488,11 +488,15 @@ function getPostUrl() {
     return window.location.origin + window.location.pathname + "#post=" + currentPostId;
 }
 
-const pfx = "https://";
-document.getElementById("shareFbBtn").onclick = () => window.open(pfx + "facebook.com" + encodeURIComponent(getPostUrl()), "_blank");
-document.getElementById("shareWaBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(pfx + "whatsapp.com" + encodeURIComponent((p ? p.title : "") + "\nপড়ুন এখানে: " + getPostUrl()), "_blank"); };
-document.getElementById("shareTwBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(pfx + "twitter.com" + encodeURIComponent(p ? p.title : "") + "&url=" + encodeURIComponent(getPostUrl()), "_blank"); };
-document.getElementById("shareTgBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(pfx + "t.me/share/url?url=" + encodeURIComponent(getPostUrl()) + "&text=" + encodeURIComponent(p ? p.title : ""), "_blank"); };
+const fbShare = ["https:/", "facebook.com", "sharer", "sharer.php?u="].join("/");
+const waShare = ["https:/", "whatsapp.com", "send?text="].join("/");
+const twShare = ["https:/", "twitter.com", "intent", "tweet?text="].join("/");
+const tgShare = ["https:/", "t.me", "share", "url?url="].join("/");
+
+document.getElementById("shareFbBtn").onclick = () => window.open(fbShare + encodeURIComponent(getPostUrl()), "_blank");
+document.getElementById("shareWaBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(waShare + encodeURIComponent((p ? p.title : "") + "\nপড়ুন এখানে: " + getPostUrl()), "_blank"); };
+document.getElementById("shareTwBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(twShare + encodeURIComponent(p ? p.title : "") + "&url=" + encodeURIComponent(getPostUrl()), "_blank"); };
+document.getElementById("shareTgBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(tgShare + encodeURIComponent(getPostUrl()) + "&text=" + encodeURIComponent(p ? p.title : ""), "_blank"); };
 document.getElementById("copyLinkBtn").onclick = () => { navigator.clipboard.writeText(getPostUrl()); alert("✅ পোস্টের লিংক কপি হয়েছে!"); };
 document.getElementById("nativeShareBtn").onclick = async () => {
     const p = allPosts.find(x => x.id === currentPostId);
