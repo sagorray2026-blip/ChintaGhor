@@ -178,10 +178,9 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:32px 20px;marg
 <footer><p id="footerText">&copy; ২০২৬ ChintaGhor (চিন্তাঘর)। সর্বস্বত্ব সংরক্ষিত।</p></footer>
 
 <script type="module">
-const base = ["https:/", "gstatic.com", "firebasejs", "11.0.1"].join("/");
-const { initializeApp } = await import(base + "/firebase-app.js");
-const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import(base + "/firebase-auth.js");
-const { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy } = await import(base + "/firebase-firestore.js");
+import { initializeApp } from "https://gstatic.com";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
+import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy } from "https://gstatic.com";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCM3Ya_L0Zf1KqlMYFbSVbVQwC1h8Vuu1M",
@@ -266,7 +265,7 @@ document.getElementById("doLoginBtn").onclick = async () => {
         await signInWithEmailAndPassword(auth, email, pass);
         msg.textContent = "";
         document.getElementById("adminPanel").style.display = "block";
-    } catch (e) { msg.textContent = "ভুল ইমেইল বা পাসওয়ার্ড!"; }
+    } catch (e) { msg.textContent = "ভুল ইমেইল বা পাসওয়ার্ড! (" + e.code + ")"; }
 };
 
 document.getElementById("doLogoutBtn").onclick = () => signOut(auth);
@@ -476,10 +475,10 @@ function getPostUrl() {
     return window.location.origin + window.location.pathname + "#post=" + currentPostId;
 }
 
-document.getElementById("shareFbBtn").onclick = () => window.open(["https:/", "facebook.com", "sharer", "sharer.php?u="].join("/") + encodeURIComponent(getPostUrl()), "_blank");
-document.getElementById("shareWaBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(["https:/", "whatsapp.com", "send?text="].join("/") + encodeURIComponent((p ? p.title : "") + "\nপড়ুন এখানে: " + getPostUrl()), "_blank"); };
-document.getElementById("shareTwBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(["https:/", "twitter.com", "intent", "tweet?text="].join("/") + encodeURIComponent(p ? p.title : "") + "&url=" + encodeURIComponent(getPostUrl()), "_blank"); };
-document.getElementById("shareTgBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(["https:/", "t.me", "share", "url?url="].join("/") + encodeURIComponent(getPostUrl()) + "&text=" + encodeURIComponent(p ? p.title : ""), "_blank"); };
+document.getElementById("shareFbBtn").onclick = () => window.open("https://facebook.com" + encodeURIComponent(getPostUrl()), "_blank");
+document.getElementById("shareWaBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open("https://whatsapp.com" + encodeURIComponent((p ? p.title : "") + "\nপড়ুন এখানে: " + getPostUrl()), "_blank"); };
+document.getElementById("shareTwBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open("https://twitter.com" + encodeURIComponent(p ? p.title : "") + "&url=" + encodeURIComponent(getPostUrl()), "_blank"); };
+document.getElementById("shareTgBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open("https://t.me" + encodeURIComponent(getPostUrl()) + "&text=" + encodeURIComponent(p ? p.title : ""), "_blank"); };
 document.getElementById("copyLinkBtn").onclick = () => { navigator.clipboard.writeText(getPostUrl()); alert("✅ পোস্টের লিংক কপি হয়েছে!"); };
 
 document.getElementById("submitCommentBtn").onclick = async () => {
