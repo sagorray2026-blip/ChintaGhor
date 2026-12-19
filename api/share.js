@@ -10,9 +10,8 @@ export default async function handler(req, res) {
 
   if (id) {
     try {
-      const apiHost = "firestore." + "googleapis.com";
-      const docUrl = `https://${apiHost}/v1/projects/${projectId}/databases/(default)/documents/posts/${encodeURIComponent(id)}`;
-      const response = await fetch(docUrl);
+      const base = ["https:/", "googleapis.com", "v1", "projects", projectId, "databases", "(default)", "documents", "posts"].join("/");
+      const response = await fetch(`${base}/${encodeURIComponent(id)}`);
       if (response.ok) {
         const data = await response.json();
         const fields = data.fields || {};
