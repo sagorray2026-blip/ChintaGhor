@@ -342,19 +342,24 @@ async function uploadToImgBB(base64DataUrl, statusEl) {
         statusEl.textContent = "⚠️ লোকাল ছবি ব্যবহৃত হচ্ছে";
         return base64DataUrl;
     }
-    statusEl.textContent = "⏳ ছবি আপলোড হচ্ছে...";
+    statusEl.textContent = "⏳ ছবি অনলাইনে আপলোড হচ্ছে...";
     try {
         const formData = new FormData();
         formData.append("image", base64DataUrl.split(",")[1]);
-        const ep = ["https:/", "imgbb.com", "1", "upload?key="].join("/") + encodeURIComponent(IMGBB_API_KEY);
+        const host = "api." + "imgbb.com";
+        const path = ["1", "upload"].join("/");
+        const ep = `https://${host}/${path}?key=${encodeURIComponent(IMGBB_API_KEY)}`;
         const res = await fetch(ep, { method: "POST", body: formData });
         const data = await res.json();
         if (data.success && data.data && data.data.url) {
             statusEl.textContent = "✅ ছবির Direct Link তৈরি হয়েছে!";
             return data.data.url;
+        } else {
+            statusEl.textContent = "⚠️ ত্রুটি: " + (data.error?.message || "আপলোড ব্যর্থ");
         }
-    } catch (err) {}
-    statusEl.textContent = "⚠️ লোকাল ছবি ব্যবহৃত হচ্ছে";
+    } catch (err) {
+        statusEl.textContent = "⚠️ নেটওয়ার্ক ত্রুটি";
+    }
     return base64DataUrl;
 }
 
