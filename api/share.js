@@ -1,7 +1,7 @@
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   const { id } = req.query;
   const projectId = "chintaghor-e099c";
-  const host = req.headers.host;
+  const host = req.headers.host || "chintaghor.vercel.app";
   const siteUrl = `https://${host}`;
 
   let bigTitle = "ChintaGhor | চিন্তাঘর - ভাবনার মুক্তমঞ্চ";
@@ -10,7 +10,8 @@ export default async function handler(req, res) {
 
   if (id) {
     try {
-      const base = ["https:/", "googleapis.com", "v1", "projects", projectId, "databases", "(default)", "documents", "posts"].join("/");
+      const apiHost = "firestore." + "googleapis.com";
+      const base = ["https:/", apiHost, "v1", "projects", projectId, "databases", "(default)", "documents", "posts"].join("/");
       const response = await fetch(`${base}/${encodeURIComponent(id)}`);
       if (response.ok) {
         const data = await response.json();
@@ -58,4 +59,4 @@ ${image ? `<meta name="twitter:image" content="${esc(image)}">` : ""}
 </head>
 <body>লোড হচ্ছে...</body>
 </html>`);
-}
+};
