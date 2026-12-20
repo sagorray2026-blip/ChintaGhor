@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ChintaGhor | চিন্তাঘর - ভাবনার মুক্তমঞ্চ</title>
 <meta property="og:title" content="ChintaGhor | চিন্তাঘর - ভাবনার মুক্তমঞ্চ">
-<meta property="og:description" content="নীরব ভাবনা, জীবনদর্শন এবং সমসাময়িক লেখার একটি শান্ত ঠিকানা।">
+<meta property="og:description" content="নীরব ভাবনা, জীবনদর্শন, গল্প এবং সমসাময়িক লেখার একটি শান্ত ঠিকানা।">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -17,7 +17,7 @@ body.dark{--primary:#f1f5f9;--accent:#2dd4bf;--accent-soft:#134e4a;--bg:#0b1120;
 body{background:var(--bg);color:var(--text);line-height:1.75}
 header{background:var(--card-bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
 .nav-container{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand-wrap{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.brand-wrap{display:flex;align-items:center;gap:12px;cursor:pointer}
 .nav-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
 .logo{font-size:25px;font-weight:700;color:var(--primary)}
 .logo span{color:var(--accent)}
@@ -113,61 +113,58 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 20px;marg
 <div class="nav-container">
 <div class="brand-wrap" id="brandHomeBtn"><img id="navAvatar" class="nav-avatar" src="" alt="Admin"><span class="logo">Chinta<span>Ghor</span></span></div>
 <div class="nav-right">
-<button type="button" class="btn-pill" id="navHomeBtn">🏠 Home</button>
-<button type="button" class="btn-pill" id="themeToggle">🌙 Dark</button>
-<button type="button" class="btn-pill" id="adminBtn" style="display:none">⚙️ Dashboard</button>
+<button type="button" class="btn-pill" id="navHomeBtn">🏠 হোম</button>
+<button type="button" class="btn-pill" id="themeToggle">🌙 ডার্ক</button>
+<button type="button" class="btn-pill" id="adminBtn">🔐 অ্যাডমিন</button>
 </div>
 </div>
 </header>
 
 <section class="login-box-wrap" id="loginBox">
 <div class="login-card">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-<h3 style="color:var(--primary)">🔐 Secure Admin Login</h3>
-<button type="button" class="btn-secondary" style="padding:4px 10px" id="closeLoginBtn">✕</button>
-</div>
-<div class="admin-field"><label>Email</label><input type="email" id="adminEmail" placeholder="Enter your email"></div>
-<div class="admin-field"><label>Password</label><input type="password" id="adminPass" placeholder="Enter your password"></div>
-<button type="button" class="btn-primary" style="width:100%" id="doLoginBtn">Log In</button>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="color:var(--primary)">🔐 সিকিউর অ্যাডমিন লগ-ইন</h3><button type="button" class="btn-secondary" style="padding:4px 10px" id="closeLoginBtn">✕</button></div>
+<div class="admin-field"><label>অ্যাডমিন ইমেইল</label><input type="email" id="adminEmail" placeholder="আপনার ইমেইল লিখুন"></div>
+<div class="admin-field"><label>পাসওয়ার্ড</label><input type="password" id="adminPass" placeholder="আপনার গোপন পাসওয়ার্ড"></div>
+<button type="button" class="btn-primary" style="width:100%" id="doLoginBtn">লগ-ইন করুন</button>
 <p id="loginMsg" style="color:var(--danger);font-size:13px;margin-top:8px"></p>
 </div>
 </section>
 
 <section class="admin-panel" id="adminPanel">
 <div class="admin-box">
-<div class="admin-header"><h3>⚙️ Admin Dashboard</h3><button type="button" class="btn-secondary" id="doLogoutBtn">Log Out</button></div>
-<div class="admin-section-title">👤 Author / Admin Profile</div>
-<div class="profile-preview-row"><img id="adminPreviewImg" class="profile-preview-img" src="" alt="Preview"><p style="font-size:13px;color:var(--muted)">Update your name, bio, and profile photo to reflect live on the website.</p></div>
+<div class="admin-header"><h3>⚙️ অ্যাডমিন ড্যাশবোর্ড</h3><button type="button" class="btn-secondary" id="doLogoutBtn">লগ-আউট</button></div>
+<div class="admin-section-title">👤 লেখক / অ্যাডমিন প্রোফাইল (নাম ও ছবি)</div>
+<div class="profile-preview-row"><img id="adminPreviewImg" class="profile-preview-img" src="" alt="Preview"><p style="font-size:13px;color:var(--muted)">আপনার নাম, পরিচয় ও ছবি সেভ করলে সরাসরি ওয়েবসাইটে লাইভ হয়ে যাবে।</p></div>
 <div class="admin-grid">
-<div class="admin-field"><label>Author Name</label><input type="text" id="adminNameInput" placeholder="e.g. Sagar Roy"></div>
-<div class="admin-field"><label>Upload Photo</label><input type="file" id="adminPhotoFile" accept="image/*"><span id="adminUploadStatus" class="upload-status"></span></div>
+<div class="admin-field"><label>আপনার নাম</label><input type="text" id="adminNameInput" placeholder="যেমন: সাগর রায়"></div>
+<div class="admin-field"><label>ছবি আপলোড করুন</label><input type="file" id="adminPhotoFile" accept="image/*"><span id="adminUploadStatus" class="upload-status"></span></div>
 </div>
 <div class="admin-grid">
-<div class="admin-field"><label>Or Direct Image URL</label><input type="text" id="adminPhotoUrlInput" placeholder="https://..."></div>
-<div class="admin-field"><label>Short Bio</label><input type="text" id="adminBioInput" placeholder="e.g. Writer, Thinker & Blogger"></div>
+<div class="admin-field"><label>অথবা ছবির সরাসরি লিংক (Image URL)</label><input type="text" id="adminPhotoUrlInput" placeholder="https://..."></div>
+<div class="admin-field"><label>সংক্ষিপ্ত পরিচয় (Bio)</label><input type="text" id="adminBioInput" placeholder="যেমন: লেখক, চিন্তক ও ব্লগার"></div>
 </div>
-<button type="button" class="btn-secondary" id="saveProfileBtn">✅ Save Profile</button>
+<button type="button" class="btn-secondary" id="saveProfileBtn">✅ প্রোফাইল সেভ করুন</button>
 
-<div class="admin-section-title" style="margin-top:24px" id="editorSectionTitle">✍️ Publish New Post</div>
+<div class="admin-section-title" style="margin-top:24px" id="editorSectionTitle">✍️ নতুন লেখা প্রকাশ করুন</div>
 <div class="admin-grid">
-<div class="admin-field"><label>Post Title</label><input type="text" id="postTitleInput" placeholder="Enter post title..."></div>
-<div class="admin-field"><label>Category</label><input type="text" id="postCategoryInput" list="categorySuggestions" placeholder="e.g. জীবনবোধ, গল্প, কবিতা..."><datalist id="categorySuggestions"><option value="জীবনবোধ"><option value="প্রবন্ধ"><option value="গল্প"><option value="কবিতা"><option value="প্রযুক্তি ও ভাবনা"></datalist></div>
+<div class="admin-field"><label>লেখার শিরোনাম</label><input type="text" id="postTitleInput" placeholder="যেমন: নীরবতার সৌন্দর্য"></div>
+<div class="admin-field"><label>ক্যাটাগরি পরিবর্তন / নির্বাচন</label><input type="text" id="postCategoryInput" list="categorySuggestions" placeholder="যেমন: জীবনবোধ, গল্প, কবিতা..."><datalist id="categorySuggestions"><option value="জীবনবোধ"><option value="প্রবন্ধ"><option value="গল্প"><option value="কবিতা"><option value="প্রযুক্তি ও ভাবনা"></datalist></div>
 </div>
 <div class="admin-grid">
-<div class="admin-field"><label>Upload Cover Image</label><input type="file" id="postPhotoFile" accept="image/*"><span id="postUploadStatus" class="upload-status"></span><img id="postPhotoPreview" class="post-img-preview" src="" alt="Post Preview"></div>
-<div class="admin-field"><label>Cover Image URL</label><input type="text" id="postPhotoUrlInput" placeholder="https://..."></div>
+<div class="admin-field"><label>পোস্টের ছবি পরিবর্তন / আপলোড করুন</label><input type="file" id="postPhotoFile" accept="image/*"><span id="postUploadStatus" class="upload-status"></span><img id="postPhotoPreview" class="post-img-preview" src="" alt="Post Preview"></div>
+<div class="admin-field"><label>ছবির সরাসরি লিংক (Image URL)</label><input type="text" id="postPhotoUrlInput" placeholder="https://..."></div>
 </div>
 <div class="admin-grid">
-<div class="admin-field"><label>Short Caption (Use **double stars** for bold)</label><input type="text" id="postCaptionInput" placeholder="Write a short caption..."></div>
-<div class="admin-field"><label>Status (Published / Draft)</label><select id="postStatusInput"><option value="published">✅ Published (Live)</option><option value="draft">📝 Draft (Hidden)</option></select></div>
+<div class="admin-field"><label>সংক্ষিপ্ত ক্যাপশন (**বোল্ড** করতে ডাবল স্টার দিন)</label><input type="text" id="postCaptionInput" placeholder="যেমন: **নীরবতা** মানুষকে গভীরভাবে ভাবতে শেখায়..."></div>
+<div class="admin-field"><label>পাবলিশ স্ট্যাটাস (Published / Draft)</label><select id="postStatusInput"><option value="published">✅ Published (সরাসরি লাইভ)</option><option value="draft">📝 Draft (খসড়া হিসেবে রাখুন)</option></select></div>
 </div>
-<div class="admin-field"><label>Full Content (Use **double stars** for bold)</label><textarea id="postContentInput" rows="6" placeholder="Write your full article here..."></textarea></div>
+<div class="admin-field"><label>সম্পূর্ণ লেখা (**বোল্ড** করতে ডাবল স্টার ব্যবহার করুন)</label><textarea id="postContentInput" rows="6" placeholder="এখানে আপনার সম্পূর্ণ লেখাটি লিখুন..."></textarea></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
-<button type="button" class="btn-primary" id="publishPostBtn">🚀 Save & Publish</button>
-<button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none">❌ Cancel Edit</button>
+<button type="button" class="btn-primary" id="publishPostBtn">🚀 সেভ ও পাবলিশ করুন</button>
+<button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none">❌ এডিট বাতিল করুন</button>
 </div>
 
-<div class="admin-section-title" style="margin-top:26px">📂 Manage All Posts (Published & Drafts)</div>
+<div class="admin-section-title" style="margin-top:26px">📂 সব পোস্ট ম্যানেজমেন্ট (Published ও Draft তালিকা)</div>
 <div id="adminManageList" class="manage-list"></div>
 </div>
 </section>
@@ -176,7 +173,7 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 20px;marg
 <div class="reader-card">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap">
 <button type="button" class="btn-secondary" id="backToHomeBtn">&larr; সব লেখায় ফিরে যান</button>
-<button type="button" class="btn-secondary" id="readerEditBtn" style="display:none;color:var(--edit);border-color:var(--edit)">✏️ Edit Post</button>
+<button type="button" class="btn-secondary" id="readerEditBtn" style="display:none;color:var(--edit);border-color:var(--edit)">✏️ এই লেখাটি এডিট করুন</button>
 </div>
 <img id="readerCoverImg" class="reader-cover-img" src="" alt="Post Image">
 <div><span class="tag" id="readerCat"></span></div>
@@ -218,187 +215,12 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 20px;marg
 
 <script type="module">
 const IMGBB_API_KEY = "df62b4d52195c34220c309efae3f250b";
-const svgNs = "http://www." + "w3.org/2000/svg";
-const defaultAvatar = `data:image/svg+xml;utf8,<svg xmlns='${svgNs}' width='100' height='100'><rect width='100' height='100' fill='%230f766e'/><text x='50' y='62' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'>চ</text></svg>`;
 
-let isAdmin = false, currentCategory = "all", currentPostId = null, editingPostId = null, newPostImageUrl = "";
-let profile = JSON.parse(localStorage.getItem("cg_profile") || "null") || {
-    name: "অ্যাডমিন (ChintaGhor)",
-    bio: "নীরব ভাবনা ও জীবনবোধ নিয়ে লেখালেখি করি।",
-    photo: defaultAvatar
-};
-let allPosts = JSON.parse(localStorage.getItem("cg_posts") || "[]");
-let allComments = JSON.parse(localStorage.getItem("cg_comments") || "[]");
-
-function formatRichText(str) {
-    const safe = String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    return safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-}
-
-function estimateReadTime(text) {
-    const words = String(text || "").trim().split(/\s+/).length;
-    return `${Math.max(1, Math.ceil(words / 180))} মিনিট পাঠ`;
-}
-
-function formatDateBn(ts) {
-    if (!ts) return "";
-    if (typeof ts === "string") return ts;
-    try {
-        return new Date(ts).toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" });
-    } catch {
-        return "";
-    }
-}
-
-function applyProfileUI() {
-    const img = profile.photo || defaultAvatar;
-    document.getElementById("navAvatar").src = img;
-    document.getElementById("heroAuthorImg").src = img;
-    document.getElementById("adminPreviewImg").src = img;
-    document.getElementById("heroAuthorText").textContent = "সম্পাদনায়: " + profile.name;
-    document.getElementById("footerText").innerHTML = "&copy; ২০২৬ ChintaGhor (চিন্তাঘর) • " + profile.name + " কর্তৃক সর্বস্বত্ব সংরক্ষিত।";
-    document.getElementById("adminNameInput").value = profile.name;
-    document.getElementById("adminBioInput").value = profile.bio;
-    if (!img.startsWith("data:")) document.getElementById("adminPhotoUrlInput").value = img;
-}
-
-function renderFilters() {
-    const pubPosts = allPosts.filter(p => p.status !== "draft");
-    const cats = ["all", ...new Set(pubPosts.map(p => p.category).filter(Boolean))];
-    const container = document.getElementById("filterButtons");
-    container.innerHTML = cats.map(c => `
-        <button type="button" class="filter-btn ${currentCategory === c ? "active" : ""}" data-cat="${c}">
-            ${c === "all" ? "সব লেখা" : c}
-        </button>
-    `).join("");
-
-    container.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            currentCategory = btn.dataset.cat;
-            renderFilters();
-            drawPosts();
-        });
-    });
-}
-
-function drawPosts() {
-    const q = document.getElementById("searchInput").value.trim().toLowerCase();
-    const visible = allPosts.filter(p => {
-        if (p.status === "draft") return false;
-        if (currentCategory !== "all" && p.category !== currentCategory) return false;
-        if (q) {
-            const hay = `${p.title || ""} ${p.caption || ""} ${p.category || ""} ${p.content || ""}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-        }
-        return true;
-    });
-
-    document.getElementById("postCount").textContent = `মোট লেখা: ${visible.length} টি`;
-    const grid = document.getElementById("blogGrid");
-
-    if (!visible.length) {
-        grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0">কোনো লেখা পাওয়া যায়নি।</p>`;
-        return;
-    }
-
-    grid.innerHTML = visible.map(p => `
-        <article class="card">
-            <div>
-                ${p.image ? `<img class="card-cover" loading="lazy" src="${p.image}" alt="${p.title}" data-id="${p.id}">` : ""}
-                <div class="card-body">
-                    <div class="card-top">
-                        <span class="tag">${p.category || "সাধারণ"}</span>
-                        <span class="read-time">⏱ ${estimateReadTime(p.content)}</span>
-                    </div>
-                    <h2 data-id="${p.id}">${p.title}</h2>
-                    <p>${formatRichText(p.caption || (p.content || "").slice(0, 130) + "...")}</p>
-                </div>
-            </div>
-            <div class="card-footer">
-                <div class="card-author-mini">
-                    <img src="${profile.photo || defaultAvatar}" alt="Author">
-                    <span>${formatDateBn(p.createdAt || p.date)}</span>
-                </div>
-                <button type="button" class="read-btn" data-id="${p.id}">পড়ুন &rarr;</button>
-            </div>
-        </article>
-    `).join("");
-
-    grid.querySelectorAll("[data-id]").forEach(el => {
-        el.addEventListener("click", () => openReader(el.dataset.id));
-    });
-}
-
-applyProfileUI();
-renderFilters();
-if (allPosts.length) drawPosts();
-
-// Dark Mode
-const themeBtn = document.getElementById("themeToggle");
-if (localStorage.getItem("cg_dark") === "1") {
-    document.body.classList.add("dark");
-    themeBtn.textContent = "☀️ Light";
-}
-themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("dark");
-    const dark = document.body.classList.contains("dark");
-    localStorage.setItem("cg_dark", dark ? "1" : "0");
-    themeBtn.textContent = dark ? "☀️ Light" : "🌙 Dark";
-});
-
-function goHome() {
-    currentPostId = null;
-    document.getElementById("readerBox").style.display = "none";
-    document.getElementById("homeView").style.display = "block";
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("post")) {
-        url.searchParams.delete("post");
-        history.replaceState(null, "", url.pathname + url.search + url.hash);
-    }
-}
-document.getElementById("backToHomeBtn").addEventListener("click", goHome);
-document.getElementById("navHomeBtn").addEventListener("click", goHome);
-document.getElementById("searchInput").addEventListener("input", drawPosts);
-
-// Private Admin Login Triggers (Hidden from Public)
-function showLoginModal() {
-    if (!isAdmin) {
-        const box = document.getElementById("loginBox");
-        box.style.display = "block";
-        box.scrollIntoView({ behavior: "smooth" });
-        document.getElementById("adminEmail").focus();
-    }
-}
-let logoClickCount = 0, logoClickTimer;
-document.getElementById("brandHomeBtn").addEventListener("click", () => {
-    goHome();
-    logoClickCount++;
-    clearTimeout(logoClickTimer);
-    logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 2000);
-    if (logoClickCount === 5) { logoClickCount = 0; showLoginModal(); }
-});
-if (window.location.hash === "#admin") showLoginModal();
-window.addEventListener("hashchange", () => { if (window.location.hash === "#admin") showLoginModal(); });
-document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "l") { e.preventDefault(); showLoginModal(); }
-});
-document.getElementById("closeLoginBtn").addEventListener("click", () => {
-    document.getElementById("loginBox").style.display = "none";
-    if (window.location.hash === "#admin") history.replaceState(null, "", window.location.pathname);
-});
-
-// Parallel Firebase Initialization
 const sdkHost = "www." + "gstatic.com";
 const sdkBase = `https://${sdkHost}/firebasejs/11.0.1`;
-const [
-    { initializeApp },
-    { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged },
-    { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy }
-] = await Promise.all([
-    import(`${sdkBase}/firebase-app.js`),
-    import(`${sdkBase}/firebase-auth.js`),
-    import(`${sdkBase}/firebase-firestore.js`)
-]);
+const { initializeApp } = await import(`${sdkBase}/firebase-app.js`);
+const { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } = await import(`${sdkBase}/firebase-auth.js`);
+const { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } = await import(`${sdkBase}/firebase-firestore.js`);
 
 const pid = "chintaghor-e099c";
 const firebaseConfig = {
@@ -415,408 +237,482 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// Sync Live Data
+let isAdmin = false, currentCategory = "all", currentPostId = null, editingPostId = null, allPosts = [], allComments = [], newPostImageUrl = "";
+const svgNs = "http://www." + "w3.org/2000/svg";
+const defaultAvatar = `data:image/svg+xml;utf8,<svg xmlns='${svgNs}' width='100' height='100'><rect width='100' height='100' fill='%230f766e'/><text x='50' y='62' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'>চ</text></svg>`;
+let profile = { name: "অ্যাডমিন (ChintaGhor)", bio: "নীরব ভাবনা ও জীবনবোধ নিয়ে লেখালেখি করি।", photo: defaultAvatar };
+
+function formatRichText(str) {
+    const safe = String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+}
+
+function applyProfileUI() {
+    const img = profile.photo || defaultAvatar;
+    document.getElementById("navAvatar").src = img;
+    document.getElementById("heroAuthorImg").src = img;
+    document.getElementById("adminPreviewImg").src = img;
+    document.getElementById("heroAuthorText").textContent = "সম্পাদনায়: " + profile.name;
+    document.getElementById("footerText").innerHTML = "&copy; ২০২৬ ChintaGhor (চিন্তাঘর) • " + profile.name + " কর্তৃক সর্বস্বত্ব সংরক্ষিত।";
+    document.getElementById("adminNameInput").value = profile.name;
+    document.getElementById("adminBioInput").value = profile.bio;
+    if (!img.startsWith("data:")) document.getElementById("adminPhotoUrlInput").value = img;
+}
+applyProfileUI();
+
 onSnapshot(doc(db, "settings", "profile"), (snap) => {
-    if (snap.exists()) {
-        profile = Object.assign(profile, snap.data());
-        localStorage.setItem("cg_profile", JSON.stringify(profile));
-        applyProfileUI();
-        drawPosts();
-    }
+    if (snap.exists()) { profile = Object.assign(profile, snap.data()); applyProfileUI(); drawPosts(); }
 });
 
-const initialPostParam = new URLSearchParams(window.location.search).get("post");
-if (initialPostParam) currentPostId = initialPostParam;
-
 onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
-    allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    localStorage.setItem("cg_posts", JSON.stringify(allPosts));
-    renderFilters();
-    drawPosts();
-    renderAdminManageList();
-    if (currentPostId) openReader(currentPostId, false);
-}, (err) => {
-    console.error("Firestore error:", err);
-    document.getElementById("postCount").textContent = `মোট লেখা: ${allPosts.length} টি`;
-    drawPosts();
+    allPosts = [];
+    snap.forEach((d) => allPosts.push({ id: d.id, ...d.data() }));
+    renderCategoryButtons(); drawPosts(); renderAdminManageList(); checkHashOnLoad();
 });
 
 onSnapshot(query(collection(db, "comments"), orderBy("createdAt", "desc")), (snap) => {
-    allComments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    localStorage.setItem("cg_comments", JSON.stringify(allComments));
+    allComments = [];
+    snap.forEach((d) => allComments.push({ id: d.id, ...d.data() }));
     if (currentPostId) renderComments();
 });
 
-// Admin Auth State
 onAuthStateChanged(auth, (user) => {
     isAdmin = !!user;
-    const adminBtn = document.getElementById("adminBtn");
-    const adminPanel = document.getElementById("adminPanel");
-    const loginBox = document.getElementById("loginBox");
+    const btn = document.getElementById("adminBtn");
     if (isAdmin) {
-        adminBtn.style.display = "inline-block";
-        adminBtn.textContent = "⚙️ Dashboard";
-        adminBtn.classList.add("admin-active");
-        loginBox.style.display = "none";
-        adminPanel.style.display = "block";
-        if (window.location.hash === "#admin") history.replaceState(null, "", window.location.pathname);
+        document.getElementById("loginBox").style.display = "none";
+        btn.classList.add("admin-active"); btn.textContent = "✅ ড্যাশবোর্ড";
     } else {
-        adminBtn.style.display = "none";
-        adminBtn.classList.remove("admin-active");
-        adminPanel.style.display = "none";
+        document.getElementById("adminPanel").style.display = "none";
+        btn.classList.remove("admin-active"); btn.textContent = "🔐 অ্যাডমিন";
     }
-    renderAdminManageList();
-    if (currentPostId) openReader(currentPostId, false);
+    drawPosts(); renderAdminManageList();
+    if (currentPostId) {
+        document.getElementById("readerEditBtn").style.display = isAdmin ? "inline-block" : "none";
+        renderComments();
+    }
 });
 
-document.getElementById("adminBtn").addEventListener("click", () => {
+document.getElementById("adminBtn").onclick = () => {
     if (isAdmin) {
-        const panel = document.getElementById("adminPanel");
-        panel.style.display = panel.style.display === "none" ? "block" : "none";
+        const p = document.getElementById("adminPanel");
+        p.style.display = (p.style.display === "block") ? "none" : "block";
+    } else {
+        const b = document.getElementById("loginBox");
+        b.style.display = (b.style.display === "block") ? "none" : "block";
     }
-});
+};
 
-async function handleLogin() {
+document.getElementById("closeLoginBtn").onclick = () => document.getElementById("loginBox").style.display = "none";
+
+document.getElementById("doLoginBtn").onclick = async () => {
     const email = document.getElementById("adminEmail").value.trim();
-    const pass = document.getElementById("adminPass").value;
+    const pass = document.getElementById("adminPass").value.trim();
     const msg = document.getElementById("loginMsg");
-    const btn = document.getElementById("doLoginBtn");
-    msg.textContent = "";
-    if (!email || !pass) { msg.textContent = "Please enter both email and password."; return; }
-    btn.disabled = true;
-    btn.textContent = "Logging in...";
+    if (!email || !pass) { msg.textContent = "ইমেইল এবং পাসওয়ার্ড দিন।"; return; }
     try {
+        msg.textContent = "যাচাই করা হচ্ছে...";
         await signInWithEmailAndPassword(auth, email, pass);
-    } catch (err) {
-        msg.textContent = "Invalid email or password!";
-    } finally {
-        btn.disabled = false;
-        btn.textContent = "Log In";
-    }
-}
-document.getElementById("doLoginBtn").addEventListener("click", handleLogin);
-document.getElementById("adminPass").addEventListener("keydown", (e) => { if (e.key === "Enter") handleLogin(); });
-document.getElementById("doLogoutBtn").addEventListener("click", () => signOut(auth));
+        msg.textContent = "";
+        document.getElementById("adminPanel").style.display = "block";
+    } catch (e) { msg.textContent = "ভুল ইমেইল বা পাসওয়ার্ড! (" + e.code + ")"; }
+};
 
-// Fast Client-Side Image Compression before Upload
-function compressImage(file, maxWidth = 1200, quality = 0.82) {
-    return new Promise((resolve) => {
-        if (!file.type.startsWith("image/") || file.size < 350 * 1024) {
-            return resolve(file);
-        }
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            const img = new Image();
-            img.onload = () => {
-                let w = img.width, h = img.height;
-                if (w > maxWidth) {
-                    h = Math.round((h * maxWidth) / w);
-                    w = maxWidth;
-                }
-                const canvas = document.createElement("canvas");
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext("2d");
-                ctx.drawImage(img, 0, 0, w, h);
-                canvas.toBlob((blob) => {
-                    resolve(blob || file);
-                }, "image/jpeg", quality);
-            };
-            img.onerror = () => resolve(file);
-            img.src = event.target.result;
+document.getElementById("doLogoutBtn").onclick = () => signOut(auth);
+
+function compressImage(file, maxW, callback) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            callback(canvas.toDataURL("image/jpeg", 0.85));
         };
-        reader.onerror = () => resolve(file);
-        reader.readAsDataURL(file);
-    });
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
 }
 
-// Fast ImgBB Upload
-async function uploadToImgBB(file, statusEl) {
-    statusEl.textContent = "⚡ Optimizing & uploading...";
-    const optimizedFile = await compressImage(file);
-    const fd = new FormData();
-    fd.append("image", optimizedFile);
-    const imgHost = "api." + "imgbb.com";
-    const res = await fetch(`https://${imgHost}/1/upload?key=${IMGBB_API_KEY}`, { method: "POST", body: fd });
-    const data = await res.json();
-    if (data && data.success) {
-        statusEl.textContent = "✅ Uploaded!";
-        return data.data.url;
-    } else {
-        statusEl.textContent = "❌ Upload failed!";
-        throw new Error("Upload failed");
+async function uploadToImgBB(base64DataUrl, statusEl) {
+    if (!IMGBB_API_KEY || IMGBB_API_KEY === "YOUR_IMGBB_API_KEY") {
+        statusEl.textContent = "⚠️ লোকাল ছবি ব্যবহৃত হচ্ছে";
+        return base64DataUrl;
     }
+    statusEl.textContent = "⏳ ছবি অনলাইনে আপলোড হচ্ছে...";
+    try {
+        const formData = new FormData();
+        formData.append("image", base64DataUrl.split(",")[1]);
+        const host = "api." + "imgbb.com";
+        const path = ["1", "upload"].join("/");
+        const ep = `https://${host}/${path}?key=${encodeURIComponent(IMGBB_API_KEY)}`;
+        const res = await fetch(ep, { method: "POST", body: formData });
+        const data = await res.json();
+        if (data.success && data.data && data.data.url) {
+            statusEl.textContent = "✅ ছবির Direct Link তৈরি হয়েছে!";
+            return data.data.url;
+        } else {
+            statusEl.textContent = "⚠️ ত্রুটি: " + (data.error?.message || "আপলোড ব্যর্থ");
+        }
+    } catch (err) {
+        statusEl.textContent = "⚠️ নেটওয়ার্ক ত্রুটি";
+    }
+    return base64DataUrl;
 }
 
-document.getElementById("adminPhotoFile").addEventListener("change", async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const localPreview = URL.createObjectURL(file);
-    document.getElementById("adminPreviewImg").src = localPreview;
+document.getElementById("adminPhotoFile").onchange = (e) => {
+    if (e.target.files[0]) {
+        const statusEl = document.getElementById("adminUploadStatus");
+        compressImage(e.target.files[0], 300, async (base64) => {
+            const finalUrl = await uploadToImgBB(base64, statusEl);
+            profile.photo = finalUrl;
+            document.getElementById("adminPreviewImg").src = finalUrl;
+            if (finalUrl.startsWith("http")) document.getElementById("adminPhotoUrlInput").value = finalUrl;
+        });
+    }
+};
+
+document.getElementById("adminPhotoUrlInput").oninput = (e) => {
+    const u = e.target.value.trim();
+    if (u) { profile.photo = u; document.getElementById("adminPreviewImg").src = u; }
+};
+
+document.getElementById("saveProfileBtn").onclick = async () => {
+    const name = document.getElementById("adminNameInput").value.trim();
+    const bio = document.getElementById("adminBioInput").value.trim();
+    if (name) profile.name = name;
+    if (bio) profile.bio = bio;
     try {
-        const url = await uploadToImgBB(file, document.getElementById("adminUploadStatus"));
-        document.getElementById("adminPhotoUrlInput").value = url;
-        document.getElementById("adminPreviewImg").src = url;
-    } catch {}
-});
+        await setDoc(doc(db, "settings", "profile"), profile);
+        alert("✅ আপনার নাম ও ছবি সরাসরি লাইভ হয়েছে!");
+    } catch (e) { alert("ত্রুটি: " + e.message); }
+};
 
-document.getElementById("saveProfileBtn").addEventListener("click", async () => {
-    const name = document.getElementById("adminNameInput").value.trim() || profile.name;
-    const bio = document.getElementById("adminBioInput").value.trim() || profile.bio;
-    const photo = document.getElementById("adminPhotoUrlInput").value.trim() || profile.photo;
-    await setDoc(doc(db, "settings", "profile"), { name, bio, photo });
-    alert("✅ Profile saved successfully!");
-});
+document.getElementById("postPhotoFile").onchange = (e) => {
+    if (e.target.files[0]) {
+        const statusEl = document.getElementById("postUploadStatus");
+        const btn = document.getElementById("publishPostBtn");
+        btn.disabled = true;
+        compressImage(e.target.files[0], 1000, async (base64) => {
+            const finalUrl = await uploadToImgBB(base64, statusEl);
+            newPostImageUrl = finalUrl;
+            const prev = document.getElementById("postPhotoPreview");
+            prev.src = finalUrl; prev.style.display = "block";
+            if (finalUrl.startsWith("http")) document.getElementById("postPhotoUrlInput").value = finalUrl;
+            btn.disabled = false;
+        });
+    }
+};
 
-document.getElementById("postPhotoFile").addEventListener("change", async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+document.getElementById("postPhotoUrlInput").oninput = (e) => {
+    const u = e.target.value.trim();
     const prev = document.getElementById("postPhotoPreview");
-    prev.src = URL.createObjectURL(file);
-    prev.style.display = "block";
-    try {
-        const url = await uploadToImgBB(file, document.getElementById("postUploadStatus"));
-        newPostImageUrl = url;
-        document.getElementById("postPhotoUrlInput").value = url;
-        prev.src = url;
-    } catch {}
-});
+    if (u) { newPostImageUrl = u; prev.src = u; prev.style.display = "block"; }
+    else { newPostImageUrl = ""; prev.style.display = "none"; }
+};
 
-document.getElementById("postPhotoUrlInput").addEventListener("input", (e) => {
-    const url = e.target.value.trim();
-    newPostImageUrl = url;
-    const prev = document.getElementById("postPhotoPreview");
-    if (url) { prev.src = url; prev.style.display = "block"; }
-    else { prev.style.display = "none"; }
-});
+function getBanglaDate() {
+    const months = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+    const bnDigits = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+    const toBn = (n) => String(n).split("").map(d => bnDigits[d] || d).join("");
+    const d = new Date();
+    return `${toBn(d.getDate())} ${months[d.getMonth()]}, ${toBn(d.getFullYear())}`;
+}
 
-function resetEditor() {
+function resetPostForm() {
     editingPostId = null;
-    newPostImageUrl = "";
-    document.getElementById("editorSectionTitle").textContent = "✍️ Publish New Post";
+    document.getElementById("editorSectionTitle").textContent = "✍️ নতুন লেখা প্রকাশ করুন";
+    document.getElementById("publishPostBtn").textContent = "🚀 সেভ ও পাবলিশ করুন";
+    document.getElementById("cancelEditBtn").style.display = "none";
     document.getElementById("postTitleInput").value = "";
     document.getElementById("postCategoryInput").value = "";
-    document.getElementById("postPhotoUrlInput").value = "";
-    document.getElementById("postPhotoFile").value = "";
-    document.getElementById("postUploadStatus").textContent = "";
-    document.getElementById("postPhotoPreview").style.display = "none";
     document.getElementById("postCaptionInput").value = "";
     document.getElementById("postContentInput").value = "";
     document.getElementById("postStatusInput").value = "published";
-    document.getElementById("publishPostBtn").textContent = "🚀 Save & Publish";
-    document.getElementById("cancelEditBtn").style.display = "none";
+    document.getElementById("postPhotoUrlInput").value = "";
+    document.getElementById("postPhotoFile").value = "";
+    document.getElementById("postUploadStatus").textContent = "";
+    newPostImageUrl = "";
+    document.getElementById("postPhotoPreview").style.display = "none";
 }
 
-document.getElementById("cancelEditBtn").addEventListener("click", resetEditor);
-
-document.getElementById("publishPostBtn").addEventListener("click", async () => {
-    const title = document.getElementById("postTitleInput").value.trim();
-    const category = document.getElementById("postCategoryInput").value.trim() || "সাধারণ";
-    const image = document.getElementById("postPhotoUrlInput").value.trim() || newPostImageUrl;
-    const caption = document.getElementById("postCaptionInput").value.trim();
-    const status = document.getElementById("postStatusInput").value;
-    const content = document.getElementById("postContentInput").value.trim();
-
-    if (!title || !content) { alert("Please enter both post title and content."); return; }
-
-    const btn = document.getElementById("publishPostBtn");
-    btn.disabled = true;
-    btn.textContent = "⏳ Saving...";
-    try {
-        if (editingPostId) {
-            await updateDoc(doc(db, "posts", editingPostId), { title, category, image, caption, status, content, updatedAt: Date.now() });
-            alert("✅ Post updated successfully!");
-        } else {
-            await addDoc(collection(db, "posts"), { title, category, image, caption, status, content, createdAt: Date.now() });
-            alert("✅ Post saved successfully!");
-        }
-        resetEditor();
-    } catch (e) {
-        alert("Error: " + e.message);
-    } finally {
-        btn.disabled = false;
-        btn.textContent = editingPostId ? "💾 Save Changes" : "🚀 Save & Publish";
-    }
-});
-
-// Admin Manage List
-function renderAdminManageList() {
-    const list = document.getElementById("adminManageList");
-    if (!list) return;
-    list.innerHTML = allPosts.map(p => {
-        const isPub = p.status !== "draft";
-        return `
-            <div class="manage-item">
-                <div class="manage-info">
-                    <img class="manage-thumb" src="${p.image || profile.photo || defaultAvatar}" alt="">
-                    <div>
-                        <div style="font-weight:700;color:var(--primary)">${p.title}</div>
-                        <div style="font-size:12px;color:var(--muted)">
-                            <span class="badge-status ${isPub ? "badge-pub" : "badge-draft"}">${isPub ? "Published" : "Draft"}</span>
-                            • ${p.category || "সাধারণ"}
-                        </div>
-                    </div>
-                </div>
-                <div class="manage-actions">
-                    <button type="button" class="btn-sm edit" data-id="${p.id}" data-act="edit">✏️ Edit</button>
-                    <button type="button" class="btn-sm toggle" data-id="${p.id}" data-act="toggle">${isPub ? "📝 Draft" : "✅ Publish"}</button>
-                    <button type="button" class="btn-sm del" data-id="${p.id}" data-act="del">🗑️ Delete</button>
-                </div>
-            </div>
-        `;
-    }).join("");
-
-    list.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", async () => {
-            const id = btn.dataset.id, act = btn.dataset.act;
-            const post = allPosts.find(x => x.id === id);
-            if (!post) return;
-            if (act === "edit") startEditingPost(post);
-            else if (act === "toggle") await updateDoc(doc(db, "posts", id), { status: post.status !== "draft" ? "draft" : "published" });
-            else if (act === "del" && confirm("Are you sure you want to delete this post?")) await deleteDoc(doc(db, "posts", id));
-        });
-    });
-}
-
-function startEditingPost(post) {
-    editingPostId = post.id;
-    newPostImageUrl = post.image || "";
-    document.getElementById("editorSectionTitle").textContent = "✏️ Edit Post";
-    document.getElementById("postTitleInput").value = post.title || "";
-    document.getElementById("postCategoryInput").value = post.category || "";
-    document.getElementById("postPhotoUrlInput").value = post.image || "";
-    const prev = document.getElementById("postPhotoPreview");
-    if (post.image) { prev.src = post.image; prev.style.display = "block"; }
-    else { prev.style.display = "none"; }
-    document.getElementById("postCaptionInput").value = post.caption || "";
-    document.getElementById("postContentInput").value = post.content || "";
-    document.getElementById("postStatusInput").value = post.status || "published";
-    document.getElementById("publishPostBtn").textContent = "💾 Save Changes";
-    document.getElementById("cancelEditBtn").style.display = "inline-block";
+function startEditPost(id) {
+    const p = allPosts.find(x => x.id === id);
+    if (!p) return;
+    editingPostId = id;
     document.getElementById("adminPanel").style.display = "block";
+    document.getElementById("editorSectionTitle").textContent = "✏️ লেখা এডিট করুন (ছবি, ক্যাটাগরি ও স্ট্যাটাস)";
+    document.getElementById("publishPostBtn").textContent = "💾 পরিবর্তন সেভ করুন";
+    document.getElementById("cancelEditBtn").style.display = "inline-block";
+    document.getElementById("postTitleInput").value = p.title || "";
+    document.getElementById("postCategoryInput").value = p.category || "";
+    document.getElementById("postCaptionInput").value = p.caption || "";
+    document.getElementById("postContentInput").value = p.content || "";
+    document.getElementById("postStatusInput").value = p.status || "published";
+    newPostImageUrl = p.image || "";
+    const prev = document.getElementById("postPhotoPreview");
+    if (p.image) {
+        prev.src = p.image; prev.style.display = "block";
+        document.getElementById("postPhotoUrlInput").value = p.image.startsWith("http") ? p.image : "";
+    } else {
+        prev.style.display = "none";
+        document.getElementById("postPhotoUrlInput").value = "";
+    }
     document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
 }
 
-// Reader View
-function openReader(id, scroll = true) {
-    const post = allPosts.find(p => p.id === id);
-    if (!post) return;
-    currentPostId = id;
+document.getElementById("cancelEditBtn").onclick = resetPostForm;
+document.getElementById("readerEditBtn").onclick = () => { if (currentPostId) startEditPost(currentPostId); };
 
-    const shareUrl = new URL(window.location.href);
-    shareUrl.searchParams.set("post", id);
-    history.replaceState(null, "", shareUrl.pathname + shareUrl.search);
+document.getElementById("publishPostBtn").onclick = async () => {
+    const title = document.getElementById("postTitleInput").value.trim();
+    const category = document.getElementById("postCategoryInput").value.trim() || "সাধারণ";
+    const caption = document.getElementById("postCaptionInput").value.trim();
+    const content = document.getElementById("postContentInput").value.trim();
+    const status = document.getElementById("postStatusInput").value;
+    if (!title || !content) { alert("শিরোনাম এবং সম্পূর্ণ লেখা অবশ্যই দিন।"); return; }
 
-    document.getElementById("homeView").style.display = "none";
-    document.getElementById("readerBox").style.display = "block";
+    const btn = document.getElementById("publishPostBtn");
+    btn.disabled = true; btn.textContent = "সেভ হচ্ছে...";
+    const words = content.split(/\s+/).length;
+    const mins = Math.max(1, Math.ceil(words / 180));
+    const bnDigits = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+    const readTime = String(mins).split("").map(d => bnDigits[d] || d).join("") + " মিনিট পাঠ";
 
-    const cover = document.getElementById("readerCoverImg");
-    if (post.image) { cover.src = post.image; cover.style.display = "block"; }
-    else { cover.style.display = "none"; }
-
-    document.getElementById("readerCat").textContent = post.category || "সাধারণ";
-    document.getElementById("readerTitle").textContent = post.title;
-    document.getElementById("readerCaption").innerHTML = formatRichText(post.caption || "");
-    document.getElementById("readerMeta").textContent = `প্রকাশকাল: ${formatDateBn(post.createdAt || post.date)} • লেখক: ${profile.name}`;
-    document.getElementById("readerBody").innerHTML = formatRichText(post.content || "");
-
-    document.getElementById("readerAuthorImg").src = profile.photo || defaultAvatar;
-    document.getElementById("readerAuthorName").textContent = profile.name;
-    document.getElementById("readerAuthorBio").textContent = profile.bio;
-
-    const editBtn = document.getElementById("readerEditBtn");
-    editBtn.style.display = isAdmin ? "inline-block" : "none";
-
-    renderComments();
-    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-document.getElementById("readerEditBtn").addEventListener("click", () => {
-    const post = allPosts.find(p => p.id === currentPostId);
-    if (post) startEditingPost(post);
-});
-
-// Comments
-document.getElementById("submitCommentBtn").addEventListener("click", async () => {
-    if (!currentPostId) return;
-    const author = document.getElementById("commentAuthor").value.trim() || "অতিথি পাঠক";
-    const text = document.getElementById("commentText").value.trim();
-    if (!text) { alert("দয়া করে আপনার মতামত লিখুন।"); return; }
-
-    await addDoc(collection(db, "comments"), { postId: currentPostId, author, text, createdAt: Date.now() });
-    document.getElementById("commentText").value = "";
-});
-
-function renderComments() {
-    const filtered = allComments.filter(c => c.postId === currentPostId);
-    const list = document.getElementById("commentsList");
-    if (!filtered.length) {
-        list.innerHTML = `<p style="font-size:14px;color:var(--muted)">এখনো কোনো মতামত নেই। প্রথম মতামতটি আপনি দিন!</p>`;
-        return;
+    try {
+        if (editingPostId) {
+            const editedId = editingPostId;
+            await updateDoc(doc(db, "posts", editedId), {
+                title, category, caption, content, status,
+                image: newPostImageUrl || "",
+                readTime
+            });
+            resetPostForm();
+            alert("✅ লেখাটি সফলভাবে আপডেট হয়েছে!");
+            if (currentPostId === editedId) openReader(editedId);
+        } else {
+            await addDoc(collection(db, "posts"), {
+                title, category, caption, content, status,
+                image: newPostImageUrl || "",
+                date: getBanglaDate(),
+                readTime,
+                createdAt: Date.now()
+            });
+            resetPostForm();
+            alert(status === "draft" ? "📝 লেখাটি Draft (খসড়া) হিসেবে সংরক্ষিত হয়েছে!" : "✅ লেখাটি সফলভাবে পাবলিশ হয়েছে!");
+        }
+    } catch (e) {
+        alert("ত্রুটি: " + e.message);
+        btn.textContent = editingPostId ? "💾 পরিবর্তন সেভ করুন" : "🚀 সেভ ও পাবলিশ করুন";
+    } finally {
+        btn.disabled = false;
     }
-    list.innerHTML = filtered.map(c => `
-        <div class="comment-item">
-            <div class="comment-header">
-                <strong style="color:var(--primary);font-size:14px">${formatRichText(c.author)}</strong>
-                ${isAdmin ? `<button type="button" class="btn-sm del" data-cid="${c.id}">Delete</button>` : ""}
-            </div>
-            <p style="font-size:15px;margin-top:4px">${formatRichText(c.text)}</p>
-        </div>
-    `).join("");
+};
 
-    list.querySelectorAll("[data-cid]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-            if (confirm("Delete this comment?")) await deleteDoc(doc(db, "comments", btn.dataset.cid));
-        });
+function renderAdminManageList() {
+    const box = document.getElementById("adminManageList");
+    if (!box) return;
+    box.innerHTML = allPosts.length ? "" : `<p style="font-size:14px;color:var(--muted)">এখনো কোনো পোস্ট তৈরি করা হয়নি।</p>`;
+    allPosts.forEach(p => {
+        const isDraft = p.status === "draft";
+        const item = document.createElement("div");
+        item.className = "manage-item";
+        item.innerHTML = `
+            <div class="manage-info">
+                ${p.image ? `<img src="${p.image}" class="manage-thumb" alt="">` : `<div class="manage-thumb" style="display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)">✍️</div>`}
+                <div>
+                    <div style="font-weight:700;color:var(--primary);font-size:15px">${p.title}</div>
+                    <div style="font-size:12px;color:var(--muted)">${p.category || "সাধারণ"} • ${p.date || ""} <span class="badge-status ${isDraft ? "badge-draft" : "badge-pub"}">${isDraft ? "Draft" : "Published"}</span></div>
+                </div>
+            </div>
+            <div class="manage-actions">
+                <button type="button" class="btn-sm edit">✏️ এডিট</button>
+                <button type="button" class="btn-sm toggle">${isDraft ? "🚀 Publish" : "📝 Draft"}</button>
+                <button type="button" class="btn-sm del">🗑️ ডিলিট</button>
+            </div>`;
+        item.querySelector(".edit").onclick = () => startEditPost(p.id);
+        item.querySelector(".toggle").onclick = async () => {
+            const nextStatus = isDraft ? "published" : "draft";
+            await updateDoc(doc(db, "posts", p.id), { status: nextStatus });
+        };
+        item.querySelector(".del").onclick = async () => {
+            if (confirm(`"${p.title}" লেখাটি স্থায়ীভাবে ডিলিট করবেন?`)) {
+                await deleteDoc(doc(db, "posts", p.id));
+            }
+        };
+        box.appendChild(item);
     });
 }
 
-// Fixed Share Buttons (Facebook, WhatsApp, X, Telegram, Copy, Native)
-function getShareInfo() {
-    const post = allPosts.find(p => p.id === currentPostId);
-    const shareUrl = new URL(window.location.href);
-    if (currentPostId) shareUrl.searchParams.set("post", currentPostId);
-    const title = post ? `${post.title} - ChintaGhor` : document.title;
-    const summary = post ? (post.caption || post.content || "").replace(/\*\*/g, "").slice(0, 140) : "";
-    return { url: shareUrl.toString(), title, summary };
+function renderCategoryButtons() {
+    const visiblePosts = allPosts.filter(p => p.status !== "draft");
+    const cats = ["all", ...new Set(visiblePosts.map(p => p.category).filter(Boolean))];
+    const box = document.getElementById("filterButtons");
+    box.innerHTML = "";
+    cats.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-btn" + (currentCategory === c ? " active" : "");
+        b.textContent = (c === "all") ? "সব লেখা" : c;
+        b.onclick = () => { currentCategory = c; renderCategoryButtons(); drawPosts(); };
+        box.appendChild(b);
+    });
 }
 
-document.getElementById("shareFbBtn").addEventListener("click", () => {
-    const { url, title } = getShareInfo();
-    const fbShareUrl = `https://facebook.com{encodeURIComponent(url)}&quote=${encodeURIComponent(title)}`;
-    window.open(fbShareUrl, "_blank", "noopener,noreferrer,width=620,height=500");
-});
+function drawPosts() {
+    const q = (document.getElementById("searchInput").value || "").toLowerCase();
+    const grid = document.getElementById("blogGrid");
+    const filtered = allPosts.filter(p => {
+        if (p.status === "draft") return false;
+        const matchCat = (currentCategory === "all" || p.category === currentCategory);
+        const matchText = (p.title || "").toLowerCase().includes(q) || (p.caption || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q);
+        return matchCat && matchText;
+    });
 
-document.getElementById("shareWaBtn").addEventListener("click", () => {
-    const { url, title } = getShareInfo();
-    window.open(`https://whatsapp.com{encodeURIComponent(title + "\n" + url)}`, "_blank", "noopener,noreferrer");
-});
-
-document.getElementById("shareTwBtn").addEventListener("click", () => {
-    const { url, title } = getShareInfo();
-    window.open(`https://twitter.com{encodeURIComponent(title)}&url=${encodeURIComponent(url)}`, "_blank", "noopener,noreferrer");
-});
-
-document.getElementById("shareTgBtn").addEventListener("click", () => {
-    const { url, title } = getShareInfo();
-    window.open(`https://t.me{encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, "_blank", "noopener,noreferrer");
-});
-
-document.getElementById("copyLinkBtn").addEventListener("click", async () => {
-    const { url } = getShareInfo();
-    await navigator.clipboard.writeText(url);
-    alert("🔗 পোস্টের লিংক কপি করা হয়েছে!");
-});
-
-document.getElementById("nativeShareBtn").addEventListener("click", async () => {
-    const { url, title, summary } = getShareInfo();
-    if (navigator.share) {
-        try { await navigator.share({ title, text: summary, url }); } catch {}
-    } else {
-        await navigator.clipboard.writeText(url);
-        alert("🔗 পোস্টের লিংক কপি করা হয়েছে!");
+    document.getElementById("postCount").textContent = `মোট লেখা: ${filtered.length}টি`;
+    grid.innerHTML = "";
+    if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0">কোনো লেখা পাওয়া যায়নি।</p>`;
+        return;
     }
-});
+
+    filtered.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const snippet = p.caption ? formatRichText(p.caption) : formatRichText((p.content || "").slice(0, 120) + "...");
+        card.innerHTML = `
+            ${p.image ? `<img src="${p.image}" class="card-cover" alt="${p.title}">` : ""}
+            <div class="card-body">
+                <div class="card-top"><span class="tag">${p.category || "সাধারণ"}</span><span class="read-time">${p.readTime || ""}</span></div>
+                <h2 class="card-title">${p.title}</h2>
+                <p>${snippet}</p>
+            </div>
+            <div class="card-footer">
+                <div class="card-author-mini"><img src="${profile.photo || defaultAvatar}" alt=""><span>${p.date || ""}</span></div>
+                <div>
+                    <button type="button" class="read-btn">পড়ুন &rarr;</button>
+                    ${isAdmin ? `<button type="button" class="btn-sm edit" style="margin-left:6px">এডিট</button><button type="button" class="btn-sm del" style="margin-left:4px">মুছুন</button>` : ""}
+                </div>
+            </div>`;
+        card.querySelector(".read-btn").onclick = () => openReader(p.id);
+        card.querySelector(".card-title").onclick = () => openReader(p.id);
+        if (card.querySelector(".card-cover")) card.querySelector(".card-cover").onclick = () => openReader(p.id);
+        if (isAdmin && card.querySelector(".edit")) card.querySelector(".edit").onclick = () => startEditPost(p.id);
+        if (isAdmin && card.querySelector(".del")) {
+            card.querySelector(".del").onclick = async () => {
+                if (confirm("আপনি কি নিশ্চিতভাবে এই লেখাটি মুছে ফেলতে চান?")) await deleteDoc(doc(db, "posts", p.id));
+            };
+        }
+        grid.appendChild(card);
+    });
+}
+
+document.getElementById("searchInput").oninput = drawPosts;
+
+function openReader(id) {
+    const p = allPosts.find(x => x.id === id);
+    if (!p) return;
+    currentPostId = id;
+    window.location.hash = "post=" + id;
+    document.getElementById("homeView").style.display = "none";
+    document.getElementById("readerBox").style.display = "block";
+    document.getElementById("readerEditBtn").style.display = isAdmin ? "inline-block" : "none";
+    const cover = document.getElementById("readerCoverImg");
+    if (p.image) { cover.src = p.image; cover.style.display = "block"; } else { cover.style.display = "none"; }
+    document.getElementById("readerCat").textContent = p.category || "সাধারণ";
+    document.getElementById("readerTitle").textContent = p.title;
+    document.getElementById("readerCaption").innerHTML = formatRichText(p.caption || "");
+    document.getElementById("readerMeta").textContent = `${p.date || ""} • ${p.readTime || ""}`;
+    document.getElementById("readerBody").innerHTML = formatRichText(p.content || "");
+    document.getElementById("readerAuthorImg").src = profile.photo || defaultAvatar;
+    document.getElementById("readerAuthorName").textContent = profile.name;
+    document.getElementById("readerAuthorBio").textContent = profile.bio;
+    renderComments();
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+    currentPostId = null;
+    history.replaceState(null, "", window.location.pathname);
+    document.getElementById("readerBox").style.display = "none";
+    document.getElementById("homeView").style.display = "block";
+}
+
+document.getElementById("backToHomeBtn").onclick = goHome;
+document.getElementById("navHomeBtn").onclick = goHome;
+document.getElementById("brandHomeBtn").onclick = goHome;
+
+function checkHashOnLoad() {
+    if (window.location.hash.startsWith("#post=")) {
+        const id = window.location.hash.replace("#post=", "");
+        if (allPosts.some(p => p.id === id)) openReader(id);
+    }
+}
+
+function getPostUrl() {
+    return window.location.origin + "/p/" + currentPostId;
+}
+
+const fbShare = ["https:/", "facebook.com", "sharer", "sharer.php?u="].join("/");
+const waShare = ["https:/", "whatsapp.com", "send?text="].join("/");
+const twShare = ["https:/", "twitter.com", "intent", "tweet?text="].join("/");
+const tgShare = ["https:/", "t.me", "share", "url?url="].join("/");
+
+document.getElementById("shareFbBtn").onclick = () => window.open(fbShare + encodeURIComponent(getPostUrl()), "_blank");
+document.getElementById("shareWaBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(waShare + encodeURIComponent((p ? p.title : "") + "\nপড়ুন এখানে: " + getPostUrl()), "_blank"); };
+document.getElementById("shareTwBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(twShare + encodeURIComponent(p ? p.title : "") + "&url=" + encodeURIComponent(getPostUrl()), "_blank"); };
+document.getElementById("shareTgBtn").onclick = () => { const p = allPosts.find(x => x.id === currentPostId); window.open(tgShare + encodeURIComponent(getPostUrl()) + "&text=" + encodeURIComponent(p ? p.title : ""), "_blank"); };
+document.getElementById("copyLinkBtn").onclick = () => { navigator.clipboard.writeText(getPostUrl()); alert("✅ পোস্টের লিংক কপি হয়েছে!"); };
+document.getElementById("nativeShareBtn").onclick = async () => {
+    const p = allPosts.find(x => x.id === currentPostId);
+    if (navigator.share) {
+        try { await navigator.share({ title: p ? p.title : "ChintaGhor", text: p ? p.caption : "", url: getPostUrl() }); } catch (e) {}
+    } else {
+        navigator.clipboard.writeText(getPostUrl());
+        alert("✅ পোস্টের লিংক কপি হয়েছে!");
+    }
+};
+
+document.getElementById("submitCommentBtn").onclick = async () => {
+    const author = document.getElementById("commentAuthor").value.trim() || "পাঠক";
+    const text = document.getElementById("commentText").value.trim();
+    if (!text || !currentPostId) return;
+    await addDoc(collection(db, "comments"), {
+        postId: currentPostId, author, text, date: getBanglaDate(), createdAt: Date.now()
+    });
+    document.getElementById("commentText").value = "";
+};
+
+function renderComments() {
+    const list = document.getElementById("commentsList");
+    const postComments = allComments.filter(c => c.postId === currentPostId);
+    list.innerHTML = postComments.length ? "" : `<p style="font-size:14px;color:var(--muted)">এখনো কোনো মতামত নেই। প্রথম মতামতটি আপনি দিন!</p>`;
+    postComments.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "comment-item";
+        div.innerHTML = `
+            <div class="comment-header">
+                <strong>${c.author} <span style="font-size:12px;color:var(--muted);font-weight:400">• ${c.date || ""}</span></strong>
+                ${isAdmin ? `<button type="button" class="btn-sm del">মুছুন</button>` : ""}
+            </div>
+            <p style="margin-top:4px;font-size:15px">${c.text}</p>`;
+        if (isAdmin && div.querySelector(".del")) {
+            div.querySelector(".del").onclick = async () => {
+                if (confirm("মতামতটি মুছে ফেলবেন?")) await deleteDoc(doc(db, "comments", c.id));
+            };
+        }
+        list.appendChild(div);
+    });
+}
+
+document.getElementById("themeToggle").onclick = () => {
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+    document.getElementById("themeToggle").textContent = dark ? "☀️ লাইট" : "🌙 ডার্ক";
+};
 </script>
 </body>
 </html>
