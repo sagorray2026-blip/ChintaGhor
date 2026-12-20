@@ -491,7 +491,7 @@ document.getElementById("adminPass").addEventListener("keydown", (e) => { if (e.
 document.getElementById("doLogoutBtn").addEventListener("click", () => signOut(auth));
 
 // Fast Client-Side Image Compression before Upload
-function compressImage(file, maxWidth = 1200, quality = 0.8) {
+function compressImage(file, maxWidth = 1200, quality = 0.82) {
     return new Promise((resolve) => {
         if (!file.type.startsWith("image/") || file.size < 350 * 1024) {
             return resolve(file);
@@ -522,14 +522,14 @@ function compressImage(file, maxWidth = 1200, quality = 0.8) {
     });
 }
 
-// Fast ImgBB Upload
+// Fast ImgBB Upload (Fixed Endpoint)
 async function uploadToImgBB(file, statusEl) {
     statusEl.textContent = "⚡ Optimizing & uploading...";
     const optimizedFile = await compressImage(file);
     const fd = new FormData();
     fd.append("image", optimizedFile);
-    const uploadEndpoint = "https://imgbb.com" + IMGBB_API_KEY;
-    const res = await fetch(uploadEndpoint, { method: "POST", body: fd });
+    const imgHost = "api." + "imgbb.com";
+    const res = await fetch(`https://${imgHost}/1/upload?key=${IMGBB_API_KEY}`, { method: "POST", body: fd });
     const data = await res.json();
     if (data && data.success) {
         statusEl.textContent = "✅ Uploaded!";
@@ -767,19 +767,19 @@ function getShareInfo() {
 
 document.getElementById("shareFbBtn").addEventListener("click", () => {
     const { url } = getShareInfo();
-    window.open("https://facebook.com" + encodeURIComponent(url), "_blank");
+    window.open(`https://facebook.com{encodeURIComponent(url)}`, "_blank");
 });
 document.getElementById("shareWaBtn").addEventListener("click", () => {
     const { url, title } = getShareInfo();
-    window.open("https://whatsapp.com" + encodeURIComponent(title + " " + url), "_blank");
+    window.open(`https://whatsapp.com{encodeURIComponent(title + " " + url)}`, "_blank");
 });
 document.getElementById("shareTwBtn").addEventListener("click", () => {
     const { url, title } = getShareInfo();
-    window.open("https://twitter.com" + encodeURIComponent(title) + "&url=" + encodeURIComponent(url), "_blank");
+    window.open(`https://twitter.com{encodeURIComponent(title)}&url=${encodeURIComponent(url)}`, "_blank");
 });
 document.getElementById("shareTgBtn").addEventListener("click", () => {
     const { url, title } = getShareInfo();
-    window.open("https://t.me" + encodeURIComponent(url) + "&text=" + encodeURIComponent(title), "_blank");
+    window.open(`https://t.me{encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, "_blank");
 });
 document.getElementById("copyLinkBtn").addEventListener("click", async () => {
     const { url } = getShareInfo();
