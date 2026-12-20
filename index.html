@@ -350,6 +350,11 @@ function goHome() {
     currentPostId = null;
     document.getElementById("readerBox").style.display = "none";
     document.getElementById("homeView").style.display = "block";
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("post")) {
+        url.searchParams.delete("post");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
 }
 document.getElementById("backToHomeBtn").addEventListener("click", goHome);
 document.getElementById("navHomeBtn").addEventListener("click", goHome);
@@ -419,6 +424,9 @@ onSnapshot(doc(db, "settings", "profile"), (snap) => {
         drawPosts();
     }
 });
+
+const initialPostParam = new URLSearchParams(window.location.search).get("post");
+if (initialPostParam) currentPostId = initialPostParam;
 
 onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
     allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -522,7 +530,7 @@ function compressImage(file, maxWidth = 1200, quality = 0.82) {
     });
 }
 
-// Fast ImgBB Upload (Fixed Endpoint)
+// Fast ImgBB Upload
 async function uploadToImgBB(file, statusEl) {
     statusEl.textContent = "⚡ Optimizing & uploading...";
     const optimizedFile = await compressImage(file);
@@ -695,6 +703,10 @@ function openReader(id, scroll = true) {
     if (!post) return;
     currentPostId = id;
 
+    const shareUrl = new URL(window.location.href);
+    shareUrl.searchParams.set("post", id);
+    history.replaceState(null, "", shareUrl.pathname + shareUrl.search);
+
     document.getElementById("homeView").style.display = "none";
     document.getElementById("readerBox").style.display = "block";
 
@@ -759,37 +771,51 @@ function renderComments() {
     });
 }
 
-// Share Buttons
+// Fixed Share Buttons (Facebook, WhatsApp, X, Telegram, Copy, Native)
 function getShareInfo() {
     const post = allPosts.find(p => p.id === currentPostId);
-    return { url: window.location.href, title: post ? post.title : document.title };
+    const shareUrl = new URL(window.location.href);
+    if (currentPostId) shareUrl.searchParams.set("post", currentPostId);
+    const title = post ? `${post.title} - ChintaGhor` : document.title;
+    const summary = post ? (post.caption || post.content || "").replace(/\*\*/g, "").slice(0, 140) : "";
+    return { url: shareUrl.toString(), title, summary };
 }
 
 document.getElementById("shareFbBtn").addEventListener("click", () => {
-    const { url } = getShareInfo();
-    window.open(`https://facebook.com{encodeURIComponent(url)}`, "_blank");
+    const { url, title } = getShareInfo();
+    const fbShareUrl = `https://facebook.com{encodeURIComponent(url)}&quote=${encodeURIComponent(title)}`;
+    window.open(fbShareUrl, "_blank", "noopener,noreferrer,width=620,height=500");
 });
+
 document.getElementById("shareWaBtn").addEventListener("click", () => {
     const { url, title } = getShareInfo();
-    window.open(`https://whatsapp.com{encodeURIComponent(title + " " + url)}`, "_blank");
+    window.open(`https://whatsapp.com{encodeURIComponent(title + "\n" + url)}`, "_blank", "noopener,noreferrer");
 });
+
 document.getElementById("shareTwBtn").addEventListener("click", () => {
     const { url, title } = getShareInfo();
-    window.open(`https://twitter.com{encodeURIComponent(title)}&url=${encodeURIComponent(url)}`, "_blank");
+    window.open(`https://twitter.com{encodeURIComponent(title)}&url=${encodeURIComponent(url)}`, "_blank", "noopener,noreferrer");
 });
+
 document.getElementById("shareTgBtn").addEventListener("click", () => {
     const { url, title } = getShareInfo();
-    window.open(`https://t.me{encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, "_blank");
+    window.open(`https://t.me{encodeURIComponent(url)}&text=${encodeURIComponent(title)}`, "_blank", "noopener,noreferrer");
 });
+
 document.getElementById("copyLinkBtn").addEventListener("click", async () => {
     const { url } = getShareInfo();
     await navigator.clipboard.writeText(url);
-    alert("🔗 লিংক কপি করা হয়েছে!");
+    alert("🔗 পোস্টের লিংক কপি করা হয়েছে!");
 });
+
 document.getElementById("nativeShareBtn").addEventListener("click", async () => {
-    const { url, title } = getShareInfo();
-    if (navigator.share) await navigator.share({ title, url });
-    else { await navigator.clipboard.writeText(url); alert("🔗 লিংক কপি করা হয়েছে!"); }
+    const { url, title, summary } = getShareInfo();
+    if (navigator.share) {
+        try { await navigator.share({ title, text: summary, url }); } catch {}
+    } else {
+        await navigator.clipboard.writeText(url);
+        alert("🔗 পোস্টের লিংক কপি করা হয়েছে!");
+    }
 });
 </script>
 </body>
