@@ -417,7 +417,7 @@ document.getElementById("saveProfileBtn").onclick = async () => {
     }
 };
 
-// Posts Listener (With Error Fallback so "লোড হচ্ছে..." never gets stuck)
+// Posts Listener
 const postsQuery = query(collection(db, "posts"), orderBy("createdAt", "desc"));
 onSnapshot(postsQuery, (snap) => {
     allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
