@@ -9,6 +9,8 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link rel="preconnect" href="https://googleapis.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{--primary:#0f172a;--accent:#0f766e;--accent-soft:#ccfbf1;--bg:#f8fafc;--card-bg:#fff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--danger:#dc2626;--edit:#0284c7;--warn:#d97706;--hero-grad:linear-gradient(135deg,#0f766e 0%,#0f172a 100%)}
@@ -77,30 +79,17 @@ header{background:var(--card-bg);border-bottom:1px solid var(--border);position:
 .card h2{font-size:21px;color:var(--primary);margin-bottom:8px;line-height:1.4;cursor:pointer;font-weight:700}
 .card h2:hover{color:var(--accent)}
 .card p{color:var(--muted);font-size:15px;line-height:1.65}
-.card-footer{padding:12px 22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);gap:8px;flex-wrap:wrap}
+.card-footer{padding:12px 22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);gap:6px;flex-wrap:wrap}
 .card-author-mini{display:flex;align-items:center;gap:8px}
 .card-author-mini img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 .read-btn{color:var(--accent);font-weight:600;background:none;border:none;cursor:pointer;font-size:15px}
-
-/* Heart Reaction & View Counter Styles */
-.cg-metrics-wrap{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
-.cg-reader-metrics{display:flex;align-items:center;gap:14px;margin:16px 0 22px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.cg-heart-btn{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:4px 11px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s ease;user-select:none}
-.cg-heart-btn:hover{border-color:#f43f5e;color:#f43f5e;background:rgba(244,63,94,0.08)}
-.cg-heart-svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform 0.25s ease,fill 0.25s ease}
-.cg-heart-btn.liked{border-color:#f43f5e;background:rgba(244,63,94,0.12);color:#f43f5e}
-.cg-heart-btn.liked .cg-heart-svg{fill:#f43f5e;stroke:#f43f5e;animation:cgHeartPop 0.35s ease}
-@keyframes cgHeartPop{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
-.cg-view-stat{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);font-weight:500}
-.cg-view-stat svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
-
 .reader-box{display:none;max-width:820px;margin:28px auto;padding:0 20px}
 .reader-card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:32px}
 .reader-cover-img{width:100%;max-height:420px;object-fit:cover;border-radius:10px;margin-bottom:20px;display:none}
 .reader-card h2{font-size:28px;color:var(--primary);margin:10px 0 8px;line-height:1.35}
 .reader-caption{font-size:16px;color:var(--muted);font-style:italic;margin-bottom:12px}
 .reader-meta{font-size:14px;color:var(--muted);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.reader-body{font-size:18px;white-space:pre-line;margin-bottom:20px;line-height:1.85}
+.reader-body{font-size:18px;white-space:pre-line;margin-bottom:28px;line-height:1.85}
 .author-bio-box{display:flex;align-items:center;gap:16px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:22px}
 .author-bio-box img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);flex-shrink:0}
 .share-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0;margin-bottom:20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
@@ -133,6 +122,7 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 20px;marg
 </div>
 </header>
 
+<!-- Full English & Private Admin Login Box -->
 <section class="login-box-wrap" id="loginBox">
 <div class="login-card">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -197,10 +187,6 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 20px;marg
 <div class="reader-caption" id="readerCaption"></div>
 <div class="reader-meta" id="readerMeta"></div>
 <div class="reader-body" id="readerBody"></div>
-
-<!-- Heart Reaction & View Counter Slot -->
-<div id="readerMetricsSlot" class="cg-reader-metrics"></div>
-
 <div class="author-bio-box"><img id="readerAuthorImg" src="" alt="Author"><div><div style="font-size:12px;color:var(--accent);font-weight:600">লেখক পরিচিতি</div><h4 id="readerAuthorName" style="color:var(--primary);font-size:17px"></h4><p id="readerAuthorBio" style="font-size:14px;color:var(--muted)"></p></div></div>
 <div class="share-bar">
 <span style="font-size:14px;font-weight:600;color:var(--muted)">শেয়ার করুন:</span>
@@ -234,489 +220,50 @@ footer{background:#0f172a;color:#cbd5e1;text-align:center;padding:28px 20px;marg
 <footer><p id="footerText">&copy; ২০২৬ ChintaGhor (চিন্তাঘর)। সর্বস্বত্ব সংরক্ষিত।</p></footer>
 
 <script type="module">
-import { initializeApp } from "https://gstatic.com";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
-import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://gstatic.com";
-
-// ⚠️ এখানে আপনার আগের Firebase Config বসিয়ে দিন (তাহলেই আগের সব পোস্ট ও ছবি চলে আসবে)
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
 const IMGBB_API_KEY = "df62b4d52195c34220c309efae3f250b";
-const METRICS_NS = "chintaghor_live_v1";
-const METRICS_API = "https://counterapi.dev";
-
 const svgNs = "http://w3.org";
 const defaultAvatar = `data:image/svg+xml;utf8,<svg xmlns='${svgNs}' width='100' height='100'><rect width='100' height='100' fill='%230f766e'/><text x='50' y='62' font-size='42' text-anchor='middle' fill='white' font-family='sans-serif'>চ</text></svg>`;
 
+// 1. Instant State from Local Cache (0ms delay on open)
 let isAdmin = false, currentCategory = "all", currentPostId = null, editingPostId = null;
 let profile = JSON.parse(localStorage.getItem("cg_profile") || "null") || {
-  name: "অ্যাডমিন (ChintaGhor)",
-  bio: "নীরব ভাবনা ও জীবনবোধ নিয়ে লেখালেখি করি।",
-  photo: defaultAvatar
+    name: "অ্যাডমিন (ChintaGhor)",
+    bio: "নীরব ভাবনা ও জীবনবোধ নিয়ে লেখালেখি করি।",
+    photo: defaultAvatar
 };
 let allPosts = JSON.parse(localStorage.getItem("cg_posts") || "[]");
 let allComments = JSON.parse(localStorage.getItem("cg_comments") || "[]");
 
-function toBn(num) {
-  const digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-  return String(num).replace(/\d/g, d => digits[d]);
-}
-
 function formatRichText(str) {
-  const safe = String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  return safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const safe = String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 }
 
 function estimateReadTime(text) {
-  const words = String(text || "").trim().split(/\s+/).length;
-  return `${toBn(Math.max(1, Math.ceil(words / 180)))} মিনিট পাঠ`;
+    const words = String(text || "").trim().split(/\s+/).length;
+    return `${Math.max(1, Math.ceil(words / 180))} মিনিট পাঠ`;
 }
 
 function formatDateBn(ts) {
-  if (!ts) return "সাম্প্রতিক";
-  const d = ts.toDate ? ts.toDate() : new Date(ts);
-  return d.toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" });
-}
-
-// Heart Reaction & View Counter Function
-async function renderPostMetrics(container, postId, incrementView = false) {
-  if (!container || !postId) return;
-  const safeId = "cg_" + String(postId).replace(/[^a-zA-Z0-9_-]/g, "");
-  const likedKey = "cg_liked_" + safeId;
-  const viewedKey = "cg_viewed_" + safeId;
-  const isLiked = localStorage.getItem(likedKey) === "true";
-
-  container.innerHTML = `
-    <button type="button" class="cg-heart-btn ${isLiked ? "liked" : ""}" title="ভালোবাসা জানান">
-      <svg class="cg-heart-svg" viewBox="0 0 24 24">
-        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-      </svg>
-      <span class="cg-like-num">০</span>
-    </button>
-    <span class="cg-view-stat" title="মোট পঠিত">
-      <svg viewBox="0 0 24 24">
-        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-        <circle cx="12" cy="12" r="3"></circle>
-      </svg>
-      <span class="cg-view-num">০</span>
-    </span>
-  `;
-
-  const heartBtn = container.querySelector(".cg-heart-btn");
-  const likeNumEl = container.querySelector(".cg-like-num");
-  const viewNumEl = container.querySelector(".cg-view-num");
-  let likes = 0;
-
-  try {
-    const res = await fetch(`${METRICS_API}/${METRICS_NS}/${safeId}_likes`);
-    if (res.ok) {
-      const data = await res.json();
-      likes = data.count || 0;
-    }
-    likeNumEl.textContent = toBn(likes);
-  } catch (e) {}
-
-  try {
-    const alreadyViewed = sessionStorage.getItem(viewedKey);
-    const endpoint = (incrementView && !alreadyViewed)
-      ? `${METRICS_API}/${METRICS_NS}/${safeId}_views/up`
-      : `${METRICS_API}/${METRICS_NS}/${safeId}_views`;
-
-    const res = await fetch(endpoint);
-    if (res.ok) {
-      const data = await res.json();
-      viewNumEl.textContent = toBn(data.count || (incrementView ? 1 : 0));
-      if (incrementView && !alreadyViewed) {
-        sessionStorage.setItem(viewedKey, "true");
-      }
-    }
-  } catch (e) {
-    if (incrementView) viewNumEl.textContent = "১";
-  }
-
-  heartBtn.addEventListener("click", async (e) => {
-    e.stopPropagation();
-    const active = heartBtn.classList.toggle("liked");
-    if (active) {
-      likes++;
-      likeNumEl.textContent = toBn(likes);
-      localStorage.setItem(likedKey, "true");
-      try {
-        const r = await fetch(`${METRICS_API}/${METRICS_NS}/${safeId}_likes/up`);
-        const d = await r.json();
-        if (d.count !== undefined) likeNumEl.textContent = toBn(d.count);
-      } catch (err) {}
-    } else {
-      likes = Math.max(0, likes - 1);
-      likeNumEl.textContent = toBn(likes);
-      localStorage.removeItem(likedKey);
-      try {
-        const r = await fetch(`${METRICS_API}/${METRICS_NS}/${safeId}_likes/down`);
-        const d = await r.json();
-        if (d.count !== undefined) likeNumEl.textContent = toBn(Math.max(0, d.count));
-      } catch (err) {}
-    }
-  });
+    if (!ts) return "সাম্প্রতিক";
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" });
 }
 
 function applyProfileUI() {
-  const img = profile.photo || defaultAvatar;
-  document.getElementById("navAvatar").src = img;
-  document.getElementById("heroAuthorImg").src = img;
-  document.getElementById("adminPreviewImg").src = img;
-  document.getElementById("readerAuthorImg").src = img;
-  document.getElementById("heroAuthorText").textContent = "সম্পাদনায়: " + profile.name;
-  document.getElementById("readerAuthorName").textContent = profile.name;
-  document.getElementById("readerAuthorBio").textContent = profile.bio;
-  document.getElementById("footerText").innerHTML = "&copy; ২০২৬ ChintaGhor (চিন্তাঘর) • " + profile.name + " কর্তৃক সর্বস্বত্ব সংরক্ষিত।";
-  document.getElementById("adminNameInput").value = profile.name;
-  document.getElementById("adminBioInput").value = profile.bio;
-  if (!img.startsWith("data:")) document.getElementById("adminPhotoUrlInput").value = img;
+    const img = profile.photo || defaultAvatar;
+    document.getElementById("navAvatar").src = img;
+    document.getElementById("heroAuthorImg").src = img;
+    document.getElementById("adminPreviewImg").src = img;
+    document.getElementById("readerAuthorImg").src = img;
+    document.getElementById("heroAuthorText").textContent = "সম্পাদনায়: " + profile.name;
+    document.getElementById("readerAuthorName").textContent = profile.name;
+    document.getElementById("readerAuthorBio").textContent = profile.bio;
+    document.getElementById("footerText").innerHTML = "&copy; ২০২৬ ChintaGhor (চিন্তাঘর) • " + profile.name + " কর্তৃক সর্বস্বত্ব সংরক্ষিত।";
+    document.getElementById("adminNameInput").value = profile.name;
+    document.getElementById("adminBioInput").value = profile.bio;
+    if (!img.startsWith("data:")) document.getElementById("adminPhotoUrlInput").value = img;
 }
 
 function renderFilters() {
-  const pubPosts = allPosts.filter(p => p.status === "published");
-  const cats = ["all", ...new Set(pubPosts.map(p => p.category).filter(Boolean))];
-  const wrap = document.getElementById("filterButtons");
-  wrap.innerHTML = "";
-  cats.forEach(cat => {
-    const btn = document.createElement("button");
-    btn.className = "filter-btn" + (currentCategory === cat ? " active" : "");
-    btn.textContent = cat === "all" ? "সব লেখা" : cat;
-    btn.onclick = () => { currentCategory = cat; renderFilters(); renderPosts(); };
-    wrap.appendChild(btn);
-  });
-}
-
-function renderPosts() {
-  const queryText = document.getElementById("searchInput").value.trim().toLowerCase();
-  const filtered = allPosts.filter(p => {
-    if (p.status !== "published") return false;
-    const matchCat = currentCategory === "all" || p.category === currentCategory;
-    const matchSearch = !queryText || (p.title + " " + p.caption + " " + p.category).toLowerCase().includes(queryText);
-    return matchCat && matchSearch;
-  });
-
-  document.getElementById("postCount").textContent = `মোট ${toBn(filtered.length)}টি লেখা`;
-  const grid = document.getElementById("blogGrid");
-  grid.innerHTML = "";
-
-  if (!filtered.length) {
-    grid.innerHTML = `<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:30px">কোনো লেখা খুঁজে পাওয়া যায়নি।</p>`;
-    return;
-  }
-
-  filtered.forEach(post => {
-    const imgUrl = post.photo || post.image || "";
-    const card = document.createElement("article");
-    card.className = "card";
-    card.innerHTML = `
-      ${imgUrl ? `<img class="card-cover" src="${imgUrl}" alt="${post.title}">` : ""}
-      <div class="card-body">
-        <div class="card-top">
-          <span class="tag">${post.category || "সাধারণ"}</span>
-          <span class="read-time">${estimateReadTime(post.content)}</span>
-        </div>
-        <h2>${post.title}</h2>
-        <p>${formatRichText(post.caption || (post.content || "").slice(0, 120) + "...")}</p>
-      </div>
-      <div class="card-footer">
-        <div class="card-author-mini">
-          <img src="${profile.photo || defaultAvatar}" alt="Author">
-          <span>${formatDateBn(post.createdAt)}</span>
-        </div>
-        <div class="cg-metrics-wrap"></div>
-        <button type="button" class="read-btn">পড়ুন &rarr;</button>
-      </div>
-    `;
-
-    const openHandler = () => openReader(post.id);
-    if (card.querySelector(".card-cover")) card.querySelector(".card-cover").onclick = openHandler;
-    card.querySelector("h2").onclick = openHandler;
-    card.querySelector(".read-btn").onclick = openHandler;
-
-    renderPostMetrics(card.querySelector(".cg-metrics-wrap"), post.id, false);
-    grid.appendChild(card);
-  });
-}
-
-function openReader(postId) {
-  const post = allPosts.find(p => p.id === postId);
-  if (!post) return;
-  currentPostId = postId;
-
-  document.getElementById("homeView").style.display = "none";
-  document.getElementById("adminPanel").style.display = "none";
-  document.getElementById("readerBox").style.display = "block";
-  window.scrollTo({ top: 0, behavior: "smooth" });
-
-  const imgUrl = post.photo || post.image || "";
-  const imgEl = document.getElementById("readerCoverImg");
-  if (imgUrl) {
-    imgEl.src = imgUrl;
-    imgEl.style.display = "block";
-  } else {
-    imgEl.style.display = "none";
-  }
-
-  document.getElementById("readerCat").textContent = post.category || "সাধারণ";
-  document.getElementById("readerTitle").textContent = post.title;
-  document.getElementById("readerCaption").innerHTML = formatRichText(post.caption);
-  document.getElementById("readerMeta").textContent = `প্রকাশিত: ${formatDateBn(post.createdAt)} • ${estimateReadTime(post.content)}`;
-  document.getElementById("readerBody").innerHTML = formatRichText(post.content);
-  document.getElementById("readerEditBtn").style.display = isAdmin ? "inline-block" : "none";
-
-  renderPostMetrics(document.getElementById("readerMetricsSlot"), post.id, true);
-  renderComments(postId);
-}
-
-function renderComments(postId) {
-  const list = document.getElementById("commentsList");
-  const postComments = allComments.filter(c => c.postId === postId);
-  list.innerHTML = postComments.length ? "" : `<p style="font-size:14px;color:var(--muted)">এখনো কোনো মতামত নেই। প্রথম মতামতটি আপনি দিন!</p>`;
-  postComments.forEach(c => {
-    const div = document.createElement("div");
-    div.className = "comment-item";
-    div.innerHTML = `<div class="comment-header"><strong>${c.author}</strong><span style="font-size:12px;color:var(--muted)">${formatDateBn(c.createdAt)}</span></div><p style="margin-top:4px;font-size:15px">${c.text}</p>`;
-    list.appendChild(div);
-  });
-}
-
-// Firebase Realtime Sync (Restores your old posts, profile & comments)
-try {
-  onSnapshot(doc(db, "settings", "profile"), (snap) => {
-    if (snap.exists()) {
-      profile = { ...profile, ...snap.data() };
-      localStorage.setItem("cg_profile", JSON.stringify(profile));
-      applyProfileUI();
-      renderPosts();
-    }
-  });
-
-  onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc")), (snap) => {
-    allPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    localStorage.setItem("cg_posts", JSON.stringify(allPosts));
-    renderFilters();
-    renderPosts();
-    if (isAdmin) renderManageList();
-  });
-
-  onSnapshot(query(collection(db, "comments"), orderBy("createdAt", "desc")), (snap) => {
-    allComments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    localStorage.setItem("cg_comments", JSON.stringify(allComments));
-    if (currentPostId) renderComments(currentPostId);
-  });
-} catch (err) {
-  console.warn("Firebase config not set yet:", err);
-}
-
-onAuthStateChanged(auth, (user) => {
-  isAdmin = !!user;
-  document.getElementById("adminBtn").style.display = isAdmin ? "inline-block" : "none";
-  if (isAdmin) renderManageList();
-});
-
-document.getElementById("brandHomeBtn").ondblclick = () => {
-  if (!isAdmin) document.getElementById("loginBox").style.display = "block";
-};
-document.getElementById("closeLoginBtn").onclick = () => document.getElementById("loginBox").style.display = "none";
-
-document.getElementById("doLoginBtn").onclick = async () => {
-  const email = document.getElementById("adminEmail").value.trim();
-  const pass = document.getElementById("adminPass").value.trim();
-  try {
-    await signInWithEmailAndPassword(auth, email, pass);
-    document.getElementById("loginBox").style.display = "none";
-    document.getElementById("adminPanel").style.display = "block";
-  } catch (e) {
-    document.getElementById("loginMsg").textContent = "Login failed: " + e.message;
-  }
-};
-
-document.getElementById("doLogoutBtn").onclick = async () => {
-  await signOut(auth);
-  document.getElementById("adminPanel").style.display = "none";
-};
-
-document.getElementById("adminBtn").onclick = () => {
-  const panel = document.getElementById("adminPanel");
-  panel.style.display = panel.style.display === "block" ? "none" : "block";
-  if (panel.style.display === "block") renderManageList();
-};
-
-document.getElementById("navHomeBtn").onclick = document.getElementById("backToHomeBtn").onclick = () => {
-  document.getElementById("readerBox").style.display = "none";
-  document.getElementById("adminPanel").style.display = "none";
-  document.getElementById("homeView").style.display = "block";
-  renderPosts();
-};
-
-document.getElementById("themeToggle").onclick = function() {
-  document.body.classList.toggle("dark");
-  this.textContent = document.body.classList.contains("dark") ? "☀️ লাইট" : "🌙 ডার্ক";
-};
-
-document.getElementById("searchInput").oninput = renderPosts;
-
-document.getElementById("submitCommentBtn").onclick = async () => {
-  const author = document.getElementById("commentAuthor").value.trim() || "পাঠক";
-  const text = document.getElementById("commentText").value.trim();
-  if (!text || !currentPostId) return;
-  await addDoc(collection(db, "comments"), { postId: currentPostId, author, text, createdAt: serverTimestamp() });
-  document.getElementById("commentText").value = "";
-};
-
-async function uploadToImgBB(file, statusEl) {
-  statusEl.textContent = "ছবি আপলোড হচ্ছে...";
-  const fd = new FormData();
-  fd.append("image", file);
-  const res = await fetch(`https://imgbb.com{IMGBB_API_KEY}`, { method: "POST", body: fd });
-  const data = await res.json();
-  if (data.success) {
-    statusEl.textContent = "✅ আপলোড সম্পন্ন!";
-    return data.data.url;
-  }
-  statusEl.textContent = "❌ আপলোড ব্যর্থ হয়েছে";
-  return "";
-}
-
-document.getElementById("adminPhotoFile").onchange = async (e) => {
-  if (e.target.files[0]) {
-    const url = await uploadToImgBB(e.target.files[0], document.getElementById("adminUploadStatus"));
-    if (url) {
-      document.getElementById("adminPhotoUrlInput").value = url;
-      document.getElementById("adminPreviewImg").src = url;
-    }
-  }
-};
-
-document.getElementById("postPhotoFile").onchange = async (e) => {
-  if (e.target.files[0]) {
-    const url = await uploadToImgBB(e.target.files[0], document.getElementById("postUploadStatus"));
-    if (url) {
-      document.getElementById("postPhotoUrlInput").value = url;
-      const prev = document.getElementById("postPhotoPreview");
-      prev.src = url;
-      prev.style.display = "block";
-    }
-  }
-};
-
-document.getElementById("saveProfileBtn").onclick = async () => {
-  const updated = {
-    name: document.getElementById("adminNameInput").value.trim() || profile.name,
-    bio: document.getElementById("adminBioInput").value.trim() || profile.bio,
-    photo: document.getElementById("adminPhotoUrlInput").value.trim() || profile.photo
-  };
-  await setDoc(doc(db, "settings", "profile"), updated, { merge: true });
-  alert("প্রোফাইল সেভ হয়েছে!");
-};
-
-document.getElementById("publishPostBtn").onclick = async () => {
-  const title = document.getElementById("postTitleInput").value.trim();
-  const category = document.getElementById("postCategoryInput").value.trim() || "জীবনবোধ";
-  const photo = document.getElementById("postPhotoUrlInput").value.trim();
-  const caption = document.getElementById("postCaptionInput").value.trim();
-  const status = document.getElementById("postStatusInput").value;
-  const content = document.getElementById("postContentInput").value.trim();
-  if (!title || !content) return alert("শিরোনাম এবং মূল লেখা অবশ্যই দিতে হবে।");
-
-  if (editingPostId) {
-    await updateDoc(doc(db, "posts", editingPostId), { title, category, photo, caption, status, content });
-    editingPostId = null;
-    document.getElementById("editorSectionTitle").textContent = "✍️ নতুন লেখা প্রকাশ করুন";
-    document.getElementById("cancelEditBtn").style.display = "none";
-  } else {
-    await addDoc(collection(db, "posts"), { title, category, photo, caption, status, content, createdAt: serverTimestamp() });
-  }
-
-  ["postTitleInput", "postCategoryInput", "postPhotoUrlInput", "postCaptionInput", "postContentInput"].forEach(id => document.getElementById(id).value = "");
-  document.getElementById("postPhotoPreview").style.display = "none";
-  alert("লেখাটি সফলভাবে সংরক্ষিত হয়েছে!");
-};
-
-function renderManageList() {
-  const wrap = document.getElementById("adminManageList");
-  wrap.innerHTML = "";
-  allPosts.forEach(p => {
-    const imgUrl = p.photo || p.image || "";
-    const item = document.createElement("div");
-    item.className = "manage-item";
-    item.innerHTML = `
-      <div class="manage-info">
-        ${imgUrl ? `<img class="manage-thumb" src="${imgUrl}" alt="">` : ""}
-        <div>
-          <strong>${p.title}</strong>
-          <div><span class="badge-status ${p.status === "published" ? "badge-pub" : "badge-draft"}">${p.status}</span> • <small>${p.category}</small></div>
-        </div>
-      </div>
-      <div class="manage-actions">
-        <button type="button" class="btn-sm edit">এডিট</button>
-        <button type="button" class="btn-sm del">মুছুন</button>
-      </div>
-    `;
-    item.querySelector(".edit").onclick = () => startEditPost(p.id);
-    item.querySelector(".del").onclick = async () => {
-      if (confirm("লেখাটি মুছে ফেলতে চান?")) await deleteDoc(doc(db, "posts", p.id));
-    };
-    wrap.appendChild(item);
-  });
-}
-
-function startEditPost(id) {
-  const p = allPosts.find(x => x.id === id);
-  if (!p) return;
-  editingPostId = id;
-  document.getElementById("adminPanel").style.display = "block";
-  document.getElementById("readerBox").style.display = "none";
-  document.getElementById("homeView").style.display = "block";
-  document.getElementById("editorSectionTitle").textContent = "✏️ লেখা এডিট করছেন";
-  document.getElementById("postTitleInput").value = p.title;
-  document.getElementById("postCategoryInput").value = p.category;
-  document.getElementById("postPhotoUrlInput").value = p.photo || p.image || "";
-  document.getElementById("postCaptionInput").value = p.caption || "";
-  document.getElementById("postStatusInput").value = p.status;
-  document.getElementById("postContentInput").value = p.content;
-  document.getElementById("cancelEditBtn").style.display = "inline-block";
-  document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
-}
-
-document.getElementById("readerEditBtn").onclick = () => { if (currentPostId) startEditPost(currentPostId); };
-document.getElementById("cancelEditBtn").onclick = () => {
-  editingPostId = null;
-  document.getElementById("editorSectionTitle").textContent = "✍️ নতুন লেখা প্রকাশ করুন";
-  document.getElementById("cancelEditBtn").style.display = "none";
-  ["postTitleInput", "postCategoryInput", "postPhotoUrlInput", "postCaptionInput", "postContentInput"].forEach(id => document.getElementById(id).value = "");
-};
-
-// Share Buttons
-document.getElementById("copyLinkBtn").onclick = () => {
-  navigator.clipboard.writeText(window.location.href);
-  alert("লিংক কপি করা হয়েছে!");
-};
-document.getElementById("shareFbBtn").onclick = () => window.open(`https://facebook.com{encodeURIComponent(window.location.href)}`, "_blank");
-document.getElementById("shareWaBtn").onclick = () => window.open(`https://whatsapp.com{encodeURIComponent(document.getElementById("readerTitle").textContent + " " + window.location.href)}`, "_blank");
-document.getElementById("shareTwBtn").onclick = () => window.open(`https://twitter.com{encodeURIComponent(document.getElementById("readerTitle").textContent)}&url=${encodeURIComponent(window.location.href)}`, "_blank");
-document.getElementById("shareTgBtn").onclick = () => window.open(`https://t.me{encodeURIComponent(window.location.href)}&text=${encodeURIComponent(document.getElementById("readerTitle").textContent)}`, "_blank");
-document.getElementById("nativeShareBtn").onclick = () => {
-  if (navigator.share) navigator.share({ title: document.getElementById("readerTitle").textContent, url: window.location.href });
-  else alert("আপনার ব্রাউজারে সরাসরি শেয়ার অপশন সাপোর্ট করছে না।");
-};
-
-applyProfileUI();
-renderFilters();
-renderPosts();
-</script>
-</body>
-</html>
+    const pubPosts = allPosts.filter(p => p.status === "publ
