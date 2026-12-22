@@ -7,6 +7,13 @@
 <meta property="og:title" content="ChintaGhor | চিন্তাঘর - ভাবনার মুক্তমঞ্চ">
 <meta property="og:description" content="নীরব ভাবনা, জীবনদর্শন, গল্প এবং সমসাময়িক লেখার একটি শান্ত ঠিকানা।">
 <meta property="og:type" content="website">
+  <script>
+  if (window.location.search.includes('utm_source')) {
+    const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+    window.history.replaceState({}, document.title, cleanUrl);
+  }
+</script>
+
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <style>
